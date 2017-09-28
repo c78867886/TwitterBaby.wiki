@@ -1,4 +1,15 @@
 Welcome to the TwitterBaby wiki!
 
+Phase1 Functions:
+1.Tweetlist
 
-Hello ~
+Phase2 Functions
+2-Update User 
+3-Sign up  
+4-login  
+5-Follow  
+6-new tweet  
+7-delete tweet 
+
+Phase3 Functions:
+8-user profiles
