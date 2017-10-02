@@ -60,18 +60,21 @@ func (h *Handler) DeleteTweet(c echo.Context) (err error)
 > Return 400 Bad Request if∂ tweet ID is malformed.  
 > Return 404 Not Found if the tweet is not in the database.  
 > Sample call:  
-> curl -X DELETE http://127.0.0.1:1323/api/v1/deleteTweet/59cbe3c1a54d75a4f514beb0 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDY1OTA3MTUsImlkIjoiNTljYjY5Y2NhNTRkNzU3YThlMzljOTc0In0.8A8hQQtbZeYBT3LDmOu_-OnrmRsfSby-KZw0eAMJ06s'
+> curl -X DELETE http://127.0.0.1:1323/api/v1/deleteTweet/59d24577311bc337bfec6d01 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcyMTE5MzIsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.30Q7qaaWDYysgU-AG5Ql9Q3iRD2ytKD89Z0B_3j46KQ'
+
 
 ```go
 func (h *Handler) FetchTweets(c echo.Context) (err error)
 ```
 > FetchTweets : FetchTweets : Handle requests asking for a list of tweets posted by a specific user.  
-> URL: "/api/v1/tweetlist/:user"  
+> URL: "/api/v1/tweetlist/:username"  
 > Method: GET  
 > Return 200 OK on success.  
 > Return 404 Not Found if the user is not in the database.  
 > Sample call:  
-> curl -X GET http://127.0.0.1:1323/api/v1/tweetlist/JasonHo -H 'Content-Type: application/json'
+> 
+curl -X GET http://127.0.0.1:1323/api/v1/tweetlist/JasonHo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcyMTE5MzIsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.30Q7qaaWDYysgU-AG5Ql9Q3iRD2ytKD89Z0B_3j46KQ' -d '{"perpage":"5","page":"2"}'
+
 
 ```go
 func (h *Handler) FetchUserInfo(c echo.Context) (err error)
@@ -112,12 +115,12 @@ func (h *Handler) NewTweet(c echo.Context) (err error)
 ```
 > NewTweet : Add one tweet for a specific user.  
 > URL: "/api/v1/newTweet"  
-> Method: POST  
+> Method: GET  
 > Return 201 Created on success, along with the tweet data.  
 > Return 404 Not Found if the user is not in the database.  
 > Return 400 Bad Request if the content of the tweet is empty.  
 > Sample call:  
-> curl -X POST http://127.0.0.1:1323/api/v1/newTweet -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDY1OTA3MTUsImlkIjoiNTljYjY5Y2NhNTRkNzU3YThlMzljOTc0In0.8A8hQQtbZeYBT3LDmOu_-OnrmRsfSby-KZw0eAMJ06s' -d '{"message":"First tweet!"}'
+> curl -X GET http://127.0.0.1:1323/api/v1/newTweet/59cc8c95a54d75d5c8be3aa7 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcxNTU1MDMsImlkIjoiNTlkMTNmMDUzMTFiYzMwM2Q4NTA4MTFjIiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.uiutwoG6Hdn3EQIY4fH-KMSD95Q5HM7QVOgirxcB9dY' -d '{"message":"First tweet!"}'
 
 ```go
 func (h *Handler) ShowFollower(c echo.Context) (err error)
