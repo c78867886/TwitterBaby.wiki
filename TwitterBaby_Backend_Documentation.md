@@ -73,7 +73,9 @@ func (h *Handler) FetchTweets(c echo.Context) (err error)
 > Return 404 Not Found if the user is not in the database.  
 > Sample call:  
 > 
-curl -X GET http://127.0.0.1:1323/api/v1/tweetlist/JasonHo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcyMTE5MzIsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.30Q7qaaWDYysgU-AG5Ql9Q3iRD2ytKD89Z0B_3j46KQ' -d '{"perpage":"5","page":"2"}'
+
+curl -X GET 'http://127.0.0.1:1323/api/v1/tweetlist/JasonHo?page=2&perpage=5' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcyMTE5MzIsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.30Q7qaaWDYysgU-AG5Ql9Q3iRD2ytKD89Z0B_3j46KQ'
+
 
 
 ```go
