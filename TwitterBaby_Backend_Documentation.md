@@ -76,6 +76,19 @@ func (h *Handler) FetchTweets(c echo.Context) (err error)
 
 curl -X GET 'http://127.0.0.1:1323/api/v1/tweetlist/JasonHo?page=2&perpage=5' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcyMTE5MzIsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.30Q7qaaWDYysgU-AG5Ql9Q3iRD2ytKD89Z0B_3j46KQ'
 
+```go
+func (h *Handler) FetchTweetTimeLine(c echo.Context) (err error)
+```
+> FetchTweets : FetchTweets : Handle requests asking for a list of tweets posted by a specific user.  
+> URL: "/api/v1/tweettimeline/:username"  
+> Method: GET  
+> Return 200 OK on success.  
+> Return 404 Not Found if the user is not in the database.  
+> Sample call:  
+> 
+
+
+curl -X GET 'http://127.0.0.1:1323/api/v1/tweettimeline/JasonHo?page=1&perpage=8' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcyMTE5MzIsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.30Q7qaaWDYysgU-AG5Ql9Q3iRD2ytKD89Z0B_3j46KQ'
 
 
 ```go
