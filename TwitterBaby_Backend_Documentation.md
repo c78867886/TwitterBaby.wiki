@@ -79,7 +79,7 @@ curl -X GET 'http://127.0.0.1:1323/api/v1/tweetlist/JasonHo?page=2&perpage=5' -H
 ```go
 func (h *Handler) FetchTweetTimeLine(c echo.Context) (err error)
 ```
-> FetchTweets : FetchTweets : Handle requests asking for a list of tweets posted by a specific user.  
+> FetchTweets : FetchTweets : Handle requests asking for a list of tweets timeline from the following list of specific user.  
 > URL: "/api/v1/tweettimeline/:username"  
 > Method: GET  
 > Return 200 OK on success.  
