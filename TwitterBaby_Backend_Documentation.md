@@ -88,7 +88,7 @@ func (h *Handler) FetchTweetTimeLine(c echo.Context) (err error)
 > 
 
 
-curl -X GET 'http://127.0.0.1:1323/api/v1/tweettimeline/JasonHo?page=1&perpage=8' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcyMTE5MzIsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.30Q7qaaWDYysgU-AG5Ql9Q3iRD2ytKD89Z0B_3j46KQ'
+curl -X GET 'http://127.0.0.1:1323/api/v1/tweettimeline/JasonHo?page=1&perpage=8' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDc2NTg3NzcsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.cxeHwH70xknAkfxX6G5YQtWbFvoB4bxVDRZRO0aJBIU'
 
 
 ```go
@@ -130,12 +130,12 @@ func (h *Handler) NewTweet(c echo.Context) (err error)
 ```
 > NewTweet : Add one tweet for a specific user.  
 > URL: "/api/v1/newTweet"  
-> Method: GET  
+> Method: POST  
 > Return 201 Created on success, along with the tweet data.  
 > Return 404 Not Found if the user is not in the database.  
 > Return 400 Bad Request if the content of the tweet is empty.  
 > Sample call:  
-> curl -X GET http://127.0.0.1:1323/api/v1/newTweet/59cc8c95a54d75d5c8be3aa7 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcxNTU1MDMsImlkIjoiNTlkMTNmMDUzMTFiYzMwM2Q4NTA4MTFjIiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.uiutwoG6Hdn3EQIY4fH-KMSD95Q5HM7QVOgirxcB9dY' -d '{"message":"First tweet!"}'
+> curl -X POST http://127.0.0.1:1323/api/v1/newTweet/59cc8c95a54d75d5c8be3aa7 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcxNTU1MDMsImlkIjoiNTlkMTNmMDUzMTFiYzMwM2Q4NTA4MTFjIiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.uiutwoG6Hdn3EQIY4fH-KMSD95Q5HM7QVOgirxcB9dY' -d '{"message":"First tweet!"}'
 
 ```go
 func (h *Handler) ShowFollower(c echo.Context) (err error)
