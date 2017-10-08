@@ -168,7 +168,7 @@ func (h *Handler) Signup(c echo.Context) (err error)
 > Return 201 Created on success, along with the user data.  
 > Return 400 Bad Request if one of username, firstname, email, password is empty, or username, email already used.  
 > Sample call:  
-> curl -X POST http://127.0.0.1:1323/api/v1/signup -H 'Content-Type: application/json' -d '{"firstname":"Evelyn","password":"pass","email":"eve@gmail.com"}'
+> curl -X POST http://127.0.0.1:1323/api/v1/signup -H 'Content-Type: application/json' -d '{"username":"eve","firstname":"Evelyn","password":"pass","email":"eve@gmail.com"}'
 
 # **Tips for Go**
 * Don’t name a function starting with a capital letter if you don’t need to export it.
