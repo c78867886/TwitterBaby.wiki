@@ -1,4 +1,4 @@
-## **Sign Up Web page:**
+## Sign Up Web page
 **Input Field:** username, email, first name, last name, password
 
 **User name rule**: must fill, [\\w\\-\\s\\/+, cannot contains chars like ‘@’, ‘*’ etc.
