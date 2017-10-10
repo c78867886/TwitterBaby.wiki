@@ -1,9 +1,9 @@
 ## Sign Up Web page
 **Input Field:** username, email, first name, last name, password
 
-* **User name rule**: required, [\\w\\-\\s\\/+, cannot contains chars like ‘@’, ‘*’ etc.
+* **User name rule**: required, [\\w\\-\\s\\/+. It cannot contain charactors like ‘@’, ‘*’ etc.
 * **Email:** required, must follow email format.
-* **First name**: required, [\\w\\-\\s\\/+, cannot contains chars like ‘@’, ‘*’ etc.
+* **First name**: required, [\\w\\-\\s\\/+, It cannot contain charactors like ‘@’, ‘*’ etc.
 * **Last name:** Optional
 * **Password:** required, min length 6, max length 16.
 
