@@ -1,11 +1,11 @@
 ## Sign Up Web page
 **Input Field:** username, email, first name, last name, password
 
-* **User name rule**: must fill, [\\w\\-\\s\\/+, cannot contains chars like ‘@’, ‘*’ etc.
-* **Email:** must fill, must follow email format.
-* **First name**: must fill, [\\w\\-\\s\\/+, cannot contains chars like ‘@’, ‘*’ etc.
+* **User name rule**: required, [\\w\\-\\s\\/+, cannot contains chars like ‘@’, ‘*’ etc.
+* **Email:** required, must follow email format.
+* **First name**: required, [\\w\\-\\s\\/+, cannot contains chars like ‘@’, ‘*’ etc.
 * **Last name:** Optional
-* **Password:** must fill, min length 6, max length 16.
+* **Password:** required, min length 6, max length 16.
 
 Any rule is broken, a red error message will be displayed on the screen and [Sign Up] button will be invalid(became to gray color). When the user corrects the inputs for these forms, the error messages disappear.
 
