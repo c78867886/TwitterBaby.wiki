@@ -13,3 +13,8 @@ Welcome to the TwitterBaby wiki!
 
 ### Phase3 Functions:
 8-user profiles
+9-Unfollow
+10-Comment tweets
+11-Search
+12-Retweet tweets
+13-@ function
