@@ -1,9 +1,9 @@
 Welcome to the TwitterBaby wiki!
 
-**Phase1 Functions:**
+**Phase1 Functions:**/n
 1-Tweetlist
 
-**Phase2 Functions**
+**Phase2 Functions**/n
 2-Update User 
 3-Sign up  
 4-login  
