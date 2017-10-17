@@ -1,9 +1,9 @@
 Welcome to the TwitterBaby wiki!
 
-**Phase1 Functions:**/n
+### Phase1 Functions:
 1-Tweetlist
 
-**Phase2 Functions**/n
+### Phase2 Functions
 2-Update User 
 3-Sign up  
 4-login  
@@ -11,5 +11,5 @@ Welcome to the TwitterBaby wiki!
 6-new tweet  
 7-delete tweet 
 
-**Phase3 Functions:**
+### Phase3 Functions:
 8-user profiles
