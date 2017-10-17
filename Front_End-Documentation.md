@@ -1,4 +1,4 @@
-## Sign Up Web page
+### Sign Up 
 **Input Field:** username, email, first name, last name, password
 
 * **User name rule**: required, [\\w\\-\\s\\/+. It cannot contain charactors like ‘@’, ‘*’ etc.
@@ -9,4 +9,10 @@
 
 Any rule is broken, a red error message will be displayed on the screen and [Sign Up] button will be invalid(became to gray color). When the user corrects the inputs for these forms, the error messages disappear.
 
-If sign up is successful, the web page will navigate to login webpage after three seconds.
+If sign up is successful, the web page will navigate to login web page after three seconds.
+
+
+### Log in
+**Input Field:** email, password
+If log in failure, a red error message will be displayed on the screen.
+If log in successfully, the user will be navigated to the user's homepage.
