@@ -107,12 +107,12 @@ func (h *Handler) FetchUserInfo(c echo.Context) (err error)
 func (h *Handler) Follow(c echo.Context) (err error)
 ```
 > Follow : Add a specific user ID to the current user's following set, and add current user to that user's follower list.  
-> URL: "/api/v1/follow/:id"  
+> URL: "/api/v1/follow/:username"  
 > Method: POST  
 > Return 200 OK on success, along with the user's following list.  
 > Return 404 Not Found if the user is not in the database.  
 > Sample call:  
-> curl -X POST http://127.0.0.1:1323/api/v1/follow/59cb6e6ca54d757d12f0b0be -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDY1OTA3MTUsImlkIjoiNTljYjY5Y2NhNTRkNzU3YThlMzljOTc0In0.8A8hQQtbZeYBT3LDmOu_-OnrmRsfSby-KZw0eAMJ06s'
+> curl -X POST http://localhost:1323/api/v1/follow/JasonHo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
 
 ```go
 func (h *Handler) Login(c echo.Context) (err error)
