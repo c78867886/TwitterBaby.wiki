@@ -115,6 +115,17 @@ func (h *Handler) Follow(c echo.Context) (err error)
 > curl -X POST http://localhost:1323/api/v1/follow/JasonHo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
 
 ```go
+func (h *Handler) Unfollow(c echo.Context) (err error)
+```
+> Follow : Remove a specific username from the current user's following set, and remove current user from that user's follower list.  
+> URL: "/api/v1/unfollow/:username"  
+> Method: POST  
+> Return 200 OK on success, along with the user's following list.  
+> Return 404 Not Found if the user is not in the database.  
+> Sample call:  
+> curl -X POST http://localhost:1323/api/v1/unfollow/JasonHo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
+
+```go
 func (h *Handler) Login(c echo.Context) (err error)
 ```
 > Login : Login to an account associated with the email address and the password.  
