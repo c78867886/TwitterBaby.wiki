@@ -96,12 +96,12 @@ func (h *Handler) FetchUserInfo(c echo.Context) (err error)
 ```
 > FetchUserInfo : Return user info for a specific user, and whether it is followed by the current user.  
 > \# Response does not include the full list of followers and following, only the counts.  
-> URL: "/api/v1/userInfo/:user", "/api/v1/userInfo?username=:username"  
+> URL: "/api/v1/userInfo/:username"  
 > Method: GET  
 > Return 200 OK on success.  
 > Return 404 Not Found if the user is not in the database.  
 > Sample call:  
-> curl -X GET http://127.0.0.1:1323/api/v1/userInfo/59cb69cca54d757a8e39c974 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDY1OTA3MTUsImlkIjoiNTljYjY5Y2NhNTRkNzU3YThlMzljOTc0In0.8A8hQQtbZeYBT3LDmOu_-OnrmRsfSby-KZw0eAMJ06s'
+> curl -X GET http://localhost:1323/api/v1/userInfo/JasonHo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
 
 ```go
 func (h *Handler) Follow(c echo.Context) (err error)
