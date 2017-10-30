@@ -106,7 +106,7 @@ func (h *Handler) FetchUserInfo(c echo.Context) (err error)
 ```go
 func (h *Handler) Follow(c echo.Context) (err error)
 ```
-> Follow : Add a specific user ID to the current user's following set, and add current user to that user's follower list.  
+> Follow : Add a specific username to the current user's following set, and add current user to that user's follower list.  
 > URL: "/api/v1/follow/:username"  
 > Method: POST  
 > Return 200 OK on success, along with the user's following list.  
