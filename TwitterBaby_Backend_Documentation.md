@@ -141,23 +141,23 @@ func (h *Handler) NewTweet(c echo.Context) (err error)
 func (h *Handler) ShowFollower(c echo.Context) (err error)
 ```
 > ShowFollower : Return the follower list for a specific user, along with some followers info.  
-> URL: "/api/v1/showFollower/:id"  
+> URL: "/api/v1/showFollower/:username"  
 > Method: GET  
 > Return 200 OK on success.  
 > Return 404 Not Found if the user is not in the database.  
 > Sample call:  
-> curl -X GET http://127.0.0.1:1323/api/v1/showFollower/59cb69cca54d757a8e39c974 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDY1OTA3MTUsImlkIjoiNTljYjY5Y2NhNTRkNzU3YThlMzljOTc0In0.8A8hQQtbZeYBT3LDmOu_-OnrmRsfSby-KZw0eAMJ06s'
+> curl -X GET http://localhost:1323/api/v1/showFollower/TomRiddle -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
 
 ```go
 func (h *Handler) ShowFollowing(c echo.Context) (err error)
 ```
 > ShowFollowing : Return the following list for a specific user, along with some followings info.  
-> URL: "/api/v1/showFollowing/:id"  
+> URL: "/api/v1/showFollowing/:username"  
 > Method: GET  
 > Return 200 OK on success.  
 > Return 404 Not Found if the user is not in the database.  
 > Sample call:  
-> curl -X GET http://127.0.0.1:1323/api/v1/showFollowing/59cc8c95a54d75d5c8be3aa7 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcwMDQ3ODYsImlkIjoiNTljYzhjOTVhNTRkNzVkNWM4YmUzYWE3In0.4m-C5cQ6wOgK_aPe8XiYXS5-CR3bZJgG-am1rGZUIgU'
+> curl -X GET http://localhost:1323/api/v1/showFollowing/TomRiddle -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
 
 ```go
 func (h *Handler) Signup(c echo.Context) (err error)
