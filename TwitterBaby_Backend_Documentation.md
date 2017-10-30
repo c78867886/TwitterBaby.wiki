@@ -123,7 +123,7 @@ func (h *Handler) Login(c echo.Context) (err error)
 > Return 200 OK on success, along with the user data, which now contains a token.  
 > Return 401 Unauthorized if an account associated with the email address and password is not found.  
 > Sample call:  
-> curl -X POST http://127.0.0.1:1323/api/v1/login -H 'Content-Type: application/json' -d '{"email":"hojason117@gmail.com","password":"test1"}'
+> curl -X POST http://localhost:1323/api/v1/login -H 'Content-Type: application/json' -d '{"email":"hojason117@gmail.com","password":"test1"}'
 
 ```go
 func (h *Handler) NewTweet(c echo.Context) (err error)
