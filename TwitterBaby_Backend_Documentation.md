@@ -22,7 +22,7 @@ type Tweet struct {
 
 ```go
 type User struct {
-    ID        bson.ObjectId `json:"id" bson:"_id"`
+    ID        bson.ObjectId `json:"-" bson:"_id"`
     Username  string        `json:"username" bson:"username"`                       // unique
     FirstName string        `json:"firstname" bson:"firstname"`
     LastName  string        `json:"lastname,omitempty" bson:"lastname,omitempty"`
