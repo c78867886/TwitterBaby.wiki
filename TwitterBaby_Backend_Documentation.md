@@ -199,8 +199,8 @@ func (h *Handler) UpdateUserInfo (c echo.Context) (err error)
 ```go
 func (h *Handler) UpdateProfilePicture(c echo.Context) (err error)
 ```
-> UpdateProfilePicture : Update a user's profile picture, or remove profile picture by sending empty string.  
-> \# Image is to be encoded in base 64 string, and cannot be larger than 10 MB.  
+> UpdateProfilePicture : Update a user's profile picture, or remove profile picture by sending an empty string.  
+> \# Image is to be encoded into base 64 string, and cannot be larger than 10 MB.  
 > URL: "/api/v1/updateProfilePic"  
 > Method: POST  
 > Return 201 Created on success, along with the user data.  
