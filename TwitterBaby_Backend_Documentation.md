@@ -184,7 +184,7 @@ func (h *Handler) Signup(c echo.Context) (err error)
 > curl -X POST http://localhost:1323/api/v1/signup -H 'Content-Type: application/json' -d '{"username":"eve","firstname":"Evelyn","password":"pass","email":"eve@gmail.com"}'
 
 ```go
-func (h *Handler) UpdateUserInfo (c echo.Context) (err error)
+func (h *Handler) UpdateUserInfo(c echo.Context) (err error)
 ```
 > UpdateUserInfo : Update a user's info, only firstname, lastname, bio, and tag are allowed to be modified.  
 > \# Request body must contain all four fields, even if they are empty or not modified.  
