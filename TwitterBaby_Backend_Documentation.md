@@ -185,7 +185,8 @@ func (h *Handler) Signup(c echo.Context) (err error)
 ```go
 func (h *Handler) UpdateUserInfo (c echo.Context) (err error)
 ```
-> UpdateUserInfo : Update a user's info, only firstname, lastname, bio, and tag are allowed to be modified. Request body must contain all four fields, even if they are empty or not modified.  
+> UpdateUserInfo : Update a user's info, only firstname, lastname, bio, and tag are allowed to be modified.  
+> \# Request body must contain all four fields, even if they are empty or not modified.  
 > URL: "/api/v1/updateUserInfo"  
 > Method: POST  
 > Return 200 OK on success, along with the user data.  
