@@ -32,6 +32,7 @@ type User struct {
     Following []string      `json:"following,omitempty" bson:"following,omitempty"`
     Bio       string        `json:"bio,omitempty" bson:"bio,omitempty"`
     Tag       string        `json:"tag,omitempty" bson:"tag,omitempty"`
+    Picture   string	    `json:"picture,omitempty" bson:"picture,omitempty"`
     Token     string        `json:"token,omitempty" bson:"-"`
 }
 ```
@@ -194,6 +195,19 @@ func (h *Handler) UpdateUserInfo (c echo.Context) (err error)
 > Return 404 Not Found if the user is not in the database.  
 > Sample call:  
 > curl -X POST http://localhost:1323/api/v1/updateUserInfo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00' -d '{"firstname":"Jason","lastname":"Ho","bio":"","tag":""}'
+
+```go
+func (h *Handler) UpdateProfilePicture(c echo.Context) (err error)
+```
+> UpdateProfilePicture : Update a user's profile picture, or remove profile picture by sending empty string.  
+> \# Image is to be encoded in base 64 string, and cannot be larger than 10 MB.  
+> URL: "/api/v1/updateProfilePic"  
+> Method: POST  
+> Return 201 Created on success, along with the user data.  
+> Return 400 Bad Request if the image is larger than 10 MB.  
+> Return 404 Not Found if the user is not in the database.  
+> Sample call:  
+> curl -X POST http://localhost:1323/api/v1/updateProfilePic -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00' -d '{"picture":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY"}'
 
 # **Tips for Go**
 * Don’t name a function starting with a capital letter if you don’t need to export it.
