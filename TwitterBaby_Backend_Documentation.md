@@ -31,6 +31,7 @@ type User struct {
     Followers []string      `json:"followers,omitempty" bson:"followers,omitempty"`
     Following []string      `json:"following,omitempty" bson:"following,omitempty"`
     Bio       string        `json:"bio,omitempty" bson:"bio,omitempty"`
+    Tag       string        `json:"tag,omitempty" bson:"tag,omitempty"`
     Token     string        `json:"token,omitempty" bson:"-"`
 }
 ```
