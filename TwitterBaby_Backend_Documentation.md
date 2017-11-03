@@ -1,8 +1,8 @@
 # **Basic Server Operation**
-	h for help
-	q to shutdown server
-	d to drop database
-	i to reconstruct database to default (w/ some initial collections)
+    h for help
+    q to shutdown server
+    d to drop database
+    i to reconstruct database to default (w/ some initial collections)
 
 # **package model**
     import "model"
@@ -32,7 +32,7 @@ type User struct {
     Following []string      `json:"following,omitempty" bson:"following,omitempty"`
     Bio       string        `json:"bio,omitempty" bson:"bio,omitempty"`
     Tag       string        `json:"tag,omitempty" bson:"tag,omitempty"`
-    Picture   string	    `json:"picture,omitempty" bson:"picture,omitempty"`
+    Picture   string        `json:"picture,omitempty" bson:"picture,omitempty"`
     Token     string        `json:"token,omitempty" bson:"-"`
 }
 ```
@@ -74,9 +74,7 @@ func (h *Handler) FetchTweets(c echo.Context) (err error)
 > Return 200 OK on success.  
 > Return 404 Not Found if the user is not in the database.  
 > Sample call:  
-> 
-
-curl -X GET 'http://127.0.0.1:1323/api/v1/tweetlist/JasonHo?page=2&perpage=5' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcyMTE5MzIsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.30Q7qaaWDYysgU-AG5Ql9Q3iRD2ytKD89Z0B_3j46KQ'
+> curl -X GET 'http://127.0.0.1:1323/api/v1/tweetlist/JasonHo?page=2&perpage=5' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcyMTE5MzIsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.30Q7qaaWDYysgU-AG5Ql9Q3iRD2ytKD89Z0B_3j46KQ'
 
 ```go
 func (h *Handler) FetchTweetTimeLine(c echo.Context) (err error)
@@ -87,10 +85,7 @@ func (h *Handler) FetchTweetTimeLine(c echo.Context) (err error)
 > Return 200 OK on success.  
 > Return 404 Not Found if the user is not in the database.  
 > Sample call:  
-> 
-
-
-curl -X GET 'http://127.0.0.1:1323/api/v1/tweettimeline/JasonHo?page=1&perpage=8' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDc2NTg3NzcsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.cxeHwH70xknAkfxX6G5YQtWbFvoB4bxVDRZRO0aJBIU'
+> curl -X GET 'http://127.0.0.1:1323/api/v1/tweettimeline/JasonHo?page=1&perpage=8' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDc2NTg3NzcsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.cxeHwH70xknAkfxX6G5YQtWbFvoB4bxVDRZRO0aJBIU'
 
 
 ```go
