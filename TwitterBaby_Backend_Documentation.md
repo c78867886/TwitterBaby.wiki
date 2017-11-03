@@ -211,7 +211,7 @@ func (h *Handler) GetConnection(c echo.Context) (err error)
 > URL: "/api/v1/ws/:username"  
 > Method: GET  
 > Return 201 Created on success, along with the user data.  
-> Return 404 Not Found if failed to make connection.  
+> Return 400 Bad Request if failed to make connection.  
 > Return 404 Not Found if the user is not in the database.  
 > Sample call:  
 > curl -i -N -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Host: localhost:1323" -H "Origin: http://localhost:1323" -H "Sec-WebSocket-Key: SGVsbG8sIHdvcmxkIQ==" -H "Sec-WebSocket-Version: 13" http://localhost:1323/api/v1/ws/JasonHo
