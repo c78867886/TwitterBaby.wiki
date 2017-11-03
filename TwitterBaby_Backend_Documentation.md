@@ -204,6 +204,19 @@ func (h *Handler) UpdateProfilePicture(c echo.Context) (err error)
 > Sample call:  
 > curl -X POST http://localhost:1323/api/v1/updateProfilePic -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00' -d '{"picture":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY"}'
 
+```go
+func (h *Handler) GetConnection(c echo.Context) (err error)
+```
+> GetConnection : Upgrade a client connection to websocket.   
+> URL: "/api/v1/ws/:username"  
+> Method: GET  
+> Return 201 Created on success, along with the user data.  
+> Return 400 Bad Request if the user already has a connection.  
+> Return 404 Not Found if failed to make connection.  
+> Return 404 Not Found if the user is not in the database.  
+> Sample call:  
+> curl -i -N -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Host: localhost:1323" -H "Origin: http://localhost:1323" -H "Sec-WebSocket-Key: SGVsbG8sIHdvcmxkIQ==" -H "Sec-WebSocket-Version: 13" http://localhost:1323/api/v1/ws/JasonHo
+
 # **Tips for Go**
 * Don’t name a function starting with a capital letter if you don’t need to export it.
 * Use godoc command to automatically generate documentation.
