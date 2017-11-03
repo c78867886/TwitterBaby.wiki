@@ -211,7 +211,6 @@ func (h *Handler) GetConnection(c echo.Context) (err error)
 > URL: "/api/v1/ws/:username"  
 > Method: GET  
 > Return 201 Created on success, along with the user data.  
-> Return 400 Bad Request if the user already has a connection.  
 > Return 404 Not Found if failed to make connection.  
 > Return 404 Not Found if the user is not in the database.  
 > Sample call:  
