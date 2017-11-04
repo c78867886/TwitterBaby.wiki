@@ -11,11 +11,12 @@
 
 ```go
 type Tweet struct {
-    ID        bson.ObjectId `json:"id" bson:"_id"`
-    Owner     string        `json:"owner" bson:"owner"`
-    From      string        `json:"from,omitempty" bson:"from,omitempty"`
-    Message   string        `json:"message" bson:"message"`
-    Timestamp time.Time     `json:"timestamp,omitempty" bson:"timestamp"`
+    ID          bson.ObjectId `json:"id" bson:"_id"`
+    Owner       string        `json:"owner" bson:"owner"`
+    From        string        `json:"from,omitempty" bson:"from,omitempty"`
+    Message     string        `json:"message" bson:"message"`
+    Numcomment  int	      `json:"numcomment" bson:"numcomment"`
+    Timestamp   time.Time     `json:"timestamp,omitempty" bson:"timestamp"`
 }
 ```
 > Tweet : Data structure that holds a single tweet.
