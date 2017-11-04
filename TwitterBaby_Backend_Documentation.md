@@ -30,6 +30,7 @@ type Tweet struct {
 }
 ```
 
+> User : Data structure that holds a single user.
 ```go
 type User struct {
     ID        bson.ObjectId `json:"-" bson:"_id"`
@@ -46,8 +47,8 @@ type User struct {
     Token     string        `json:"token,omitempty" bson:"-"`
 }
 ```
-> User : Data structure that holds a single user.
 
+> Comment : Data structure that holds a single comment.
 ```go
 type Comment struct {
     ID              bson.ObjectId   `json:"id" bson:"_id"`
@@ -57,8 +58,8 @@ type Comment struct {
     Timestamp   time.Time           `json:"timestamp,omitempty" bson:"timestamp"`
 }
 ```
-> Comment : Data structure that holds a single comment.
 
+> Individual : Data structure that contains notifications for a single user.
 ```go
 type Individual struct {
     ID              bson.ObjectId   `bson:"_id"`
@@ -66,8 +67,8 @@ type Individual struct {
     Notifications   []Notification  `bson:"notifications"`
 }
 ```
-> Individual : Data structure that contains notifications for a single user.
 
+> Notification : Data structure that holds a notification.
 ```go
 type Notification struct {
     Timestamp   time.Time   `bson:"timestamp"`
@@ -75,22 +76,21 @@ type Notification struct {
     Detail      interface{} `bson:"detail"`
 }
 ```
-> Notification : Data structure that holds a notification.
 
+> NewTweetNotif : Data structure that holds a new tweet notification.
 ```go
 type NewTweetNotif struct {
     Publisher   string      `bson:"publisher"`
 }
 ```
-> NewTweetNotif : Data structure that holds a new tweet notification.
 
+> FollowNotif : Data structure that holds a follow notification.
 ```go
 type FollowNotif struct {
     Followee    string      `bson:"followee"`
     Follower    string      `bson:"follower"`
 }
 ```
-> FollowNotif : Data structure that holds a follow notification.
 
 # **package handler**
     import "handler"
