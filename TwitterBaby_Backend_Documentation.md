@@ -1,8 +1,7 @@
 # **Basic Server Operation**
-    h for help
     q to shutdown server
-    d to drop database
     i to reconstruct database to default (w/ some initial collections)
+    r to reconstruct testing database
 
 # **package model**
     import "model"
