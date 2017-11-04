@@ -144,7 +144,7 @@ func (h *Handler) NewTweet(c echo.Context) (err error)
 > Return 404 Not Found if the user is not in the database.  
 > Return 400 Bad Request if the content of the tweet is empty.  
 > Sample call:  
-> curl -X POST http://127.0.0.1:1323/api/v1/newTweet/59cc8c95a54d75d5c8be3aa7 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcxNTU1MDMsImlkIjoiNTlkMTNmMDUzMTFiYzMwM2Q4NTA4MTFjIiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.uiutwoG6Hdn3EQIY4fH-KMSD95Q5HM7QVOgirxcB9dY' -d '{"message":"First tweet!"}'
+> curl -X POST http://127.0.0.1:1323/api/v1/newTweet -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU' -d '{"message":"Test comment"}'
 
 ```go
 func (h *Handler) ShowFollower(c echo.Context) (err error)
@@ -216,6 +216,31 @@ func (h *Handler) GetConnection(c echo.Context) (err error)
 > Return 404 Not Found if the user is not in the database.  
 > Sample call:  
 > curl -i -N -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Host: localhost:1323" -H "Origin: http://localhost:1323" -H "Sec-WebSocket-Key: SGVsbG8sIHdvcmxkIQ==" -H "Sec-WebSocket-Version: 13" http://localhost:1323/api/v1/ws/JasonHo
+
+```go
+func (h *Handler) NewComment(c echo.Context) (err error)
+```
+> NewComment : Add one comment for a specific tweet.
+> URL: "/api/v1/newTweet"  
+> Method: POST  
+> Return 201 Created on success, along with the comment data.  
+> Return 400 Bad Request if the content of the comment is empty.  
+> Sample call:  
+> 
+curl -X POST http://127.0.0.1:1323/api/v1/newcomment/59fdd076311bc30ffb5592b1 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU' -d '{"message":"Are your kidding me?"}'
+
+```go
+func (h *Handler) FetchComment (c echo.Context) (err error)
+```
+> FetchComment : Handle requests asking for a list of comment depend on a specific tweet.
+> URL: "/api/v1/fetchcomment/:tweet"
+> Method: GET  
+> Return 200 OK on success.  
+> Return 404 Not Found if the comments are not in the database.  
+> Sample call:  
+> curl -X GET http://127.0.0.1:1323/api/v1/fetchcomment/59fdd076311bc30ffb5592b1 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU'
+
+
 
 # **Tips for Go**
 * Don’t name a function starting with a capital letter if you don’t need to export it.
