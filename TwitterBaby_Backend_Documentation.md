@@ -206,18 +206,6 @@ func (h *Handler) UpdateProfilePicture(c echo.Context) (err error)
 > curl -X POST http://localhost:1323/api/v1/updateProfilePic -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00' -d '{"picture":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY"}'
 
 ```go
-func (h *Handler) GetConnection(c echo.Context) (err error)
-```
-> GetConnection : Upgrade a client connection to websocket.   
-> URL: "/api/v1/ws/:username"  
-> Method: GET  
-> Return 201 Created on success, along with the user data.  
-> Return 400 Bad Request if failed to make connection.  
-> Return 404 Not Found if the user is not in the database.  
-> Sample call:  
-> curl -i -N -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Host: localhost:1323" -H "Origin: http://localhost:1323" -H "Sec-WebSocket-Key: SGVsbG8sIHdvcmxkIQ==" -H "Sec-WebSocket-Version: 13" http://localhost:1323/api/v1/ws/JasonHo
-
-```go
 func (h *Handler) NewComment(c echo.Context) (err error)
 ```
 > NewComment : Add one comment for a specific tweet.
@@ -239,7 +227,32 @@ func (h *Handler) FetchComment (c echo.Context) (err error)
 > Sample call:  
 > curl -X GET http://127.0.0.1:1323/api/v1/fetchcomment/59fdd076311bc30ffb5592b1 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU'
 
+```go
+func (h *Handler) GetConnection(c echo.Context) (err error)
+```
+> GetConnection : Upgrade a client connection to websocket.   
+> URL: "/api/v1/ws/:username"  
+> Method: GET  
+> Return 201 Created on success, along with the user data.  
+> Return 400 Bad Request if failed to make connection.  
+> Return 404 Not Found if the user is not in the database.  
+> Sample call:  
+> curl -i -N -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Host: localhost:1323" -H "Origin: http://localhost:1323" -H "Sec-WebSocket-Key: SGVsbG8sIHdvcmxkIQ==" -H "Sec-WebSocket-Version: 13" http://localhost:1323/api/v1/ws/JasonHo
 
+# **Notifications**
+
+### On Connect
+> After a websocket connection is established, the server will dump all unacked notifications to the browser, in timestamp descending order(newest first).  
+
+### New Tweet
+> Whenever there is a new tweet from any of the followees of the current user, the server will push a new tweet notification to the current user's browser.  
+> Message type: Text
+> Sample message: "New tweets."
+
+### Follow
+> Whenever a new follower follows the current user, the server will push a follow notification to the current user's browser, containing the timestamp and the follower.  
+> Message type: JSON
+> Sample message: {"timestamp":"2017-11-04T18:13:03.902-04:00","type":"Follow","detail":"TomRiddle"}  
 
 # **Tips for Go**
 * Don’t name a function starting with a capital letter if you don’t need to export it.
