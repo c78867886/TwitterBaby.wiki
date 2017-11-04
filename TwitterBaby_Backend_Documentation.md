@@ -7,6 +7,16 @@
 # **package model**
     import "model"
 
+### CONST
+```go
+UserCollection = "users"
+CommentCollection = "comments"
+TweetCollection = "tweets"
+NotificationCollection = "notifications"
+NewTweetType = "NewTweet"
+FollowType = "Follow"
+```
+
 ### TYPES
 
 ```go
@@ -15,7 +25,7 @@ type Tweet struct {
     Owner       string        `json:"owner" bson:"owner"`
     From        string        `json:"from,omitempty" bson:"from,omitempty"`
     Message     string        `json:"message" bson:"message"`
-    Numcomment  int	      `json:"numcomment" bson:"numcomment"`
+    Numcomment  int       `json:"numcomment" bson:"numcomment"`
     Timestamp   time.Time     `json:"timestamp,omitempty" bson:"timestamp"`
 }
 ```
@@ -38,6 +48,50 @@ type User struct {
 }
 ```
 > User : Data structure that holds a single user.
+
+```go
+type Comment struct {
+    ID              bson.ObjectId   `json:"id" bson:"_id"`
+    FromTweetID     string          `json:"fromtweetid" bson:"fromtweetid"`
+    FromUsername        string      `json:"fromusername,omitempty" bson:"fromusername,omitempty"`
+    Message         string          `json:"message" bson:"message"`
+    Timestamp   time.Time       `json:"timestamp,omitempty" bson:"timestamp"`
+}
+```
+> Comment : Data structure that holds a single comment.
+
+```go
+type Individual struct {
+    ID              bson.ObjectId   `bson:"_id"`
+    Username        string          `bson:"username"`
+    Notifications   []Notification  `bson:"notifications"`
+}
+```
+> Individual : Data structure that contains notifications for a single user.
+
+```go
+type Notification struct {
+    Timestamp   time.Time   `bson:"timestamp"`
+    Type        string      `bson:"type"`
+    Detail      interface{} `bson:"detail"`
+}
+```
+> Notification : Data structure that holds a notification.
+
+```go
+type NewTweetNotif struct {
+    Publisher   string      `bson:"publisher"`
+}
+```
+> NewTweetNotif : Data structure that holds a new tweet notification.
+
+```go
+type FollowNotif struct {
+    Followee    string      `bson:"followee"`
+    Follower    string      `bson:"follower"`
+}
+```
+> FollowNotif : Data structure that holds a follow notification.
 
 # **package handler**
     import "handler"
