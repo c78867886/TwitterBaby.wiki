@@ -100,9 +100,9 @@ type FollowNotif struct {
 > Handler : Handler for dealing with requests.
 ```go
 type Handler struct {
-    DB         *mgo.Session
-    DBName string
-	NotifHandler	*notification.Handler
+    DB              *mgo.Session
+    DBName          string
+    NotifHandler    *notification.Handler
 }
 ```
 
