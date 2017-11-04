@@ -306,13 +306,18 @@ func (h *Handler) GetConnection(c echo.Context) (err error)
 
 ### New Tweet
 > Whenever there is a new tweet from any of the followees of the current user, the server will push a new tweet notification to the current user's browser.  
-> Message type: Text
-> Sample message: "New tweets."
+> Message type: Text  
+> Sample message: "New tweets."  
 
 ### Follow
 > Whenever a new follower follows the current user, the server will push a follow notification to the current user's browser, containing the timestamp and the follower.  
-> Message type: JSON
+> Message type: JSON  
 > Sample message: {"timestamp":"2017-11-04T18:13:03.902-04:00","type":"Follow","detail":"TomRiddle"}  
+
+### Clear notifications
+> If a client sends a clear notifications message to the server, the server will then remove all notifications from the unacked notification list.  
+> Message type: Text  
+> Sample message: "Clear notifications."  
 
 # **Tips for Go**
 * Don’t name a function starting with a capital letter if you don’t need to export it.
