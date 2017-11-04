@@ -24,7 +24,7 @@ type Tweet struct {
     Owner       string        `json:"owner" bson:"owner"`
     From        string        `json:"from,omitempty" bson:"from,omitempty"`
     Message     string        `json:"message" bson:"message"`
-    Numcomment  int       `json:"numcomment" bson:"numcomment"`
+    Numcomment  int           `json:"numcomment" bson:"numcomment"`
     Timestamp   time.Time     `json:"timestamp,omitempty" bson:"timestamp"`
 }
 ```
@@ -54,7 +54,7 @@ type Comment struct {
     FromTweetID     string          `json:"fromtweetid" bson:"fromtweetid"`
     FromUsername        string      `json:"fromusername,omitempty" bson:"fromusername,omitempty"`
     Message         string          `json:"message" bson:"message"`
-    Timestamp   time.Time       `json:"timestamp,omitempty" bson:"timestamp"`
+    Timestamp   time.Time           `json:"timestamp,omitempty" bson:"timestamp"`
 }
 ```
 > Comment : Data structure that holds a single comment.
