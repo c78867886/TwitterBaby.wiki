@@ -285,6 +285,8 @@ func (h *Handler) FetchComment (c echo.Context) (err error)
 # **package notification**
     import "notification"
 
+### Functions
+
 ```go
 func (h *Handler) GetConnection(c echo.Context) (err error)
 ```
