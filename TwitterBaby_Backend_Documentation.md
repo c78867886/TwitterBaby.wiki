@@ -18,6 +18,7 @@ FollowType = "Follow"
 
 ### TYPES
 
+> Tweet : Data structure that holds a single tweet.
 ```go
 type Tweet struct {
     ID          bson.ObjectId `json:"id" bson:"_id"`
@@ -28,7 +29,6 @@ type Tweet struct {
     Timestamp   time.Time     `json:"timestamp,omitempty" bson:"timestamp"`
 }
 ```
-> Tweet : Data structure that holds a single tweet.
 
 ```go
 type User struct {
