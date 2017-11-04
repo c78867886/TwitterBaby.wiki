@@ -282,8 +282,8 @@ func (h *Handler) FetchComment (c echo.Context) (err error)
 > Sample call:  
 > curl -X GET http://127.0.0.1:1323/api/v1/fetchcomment/59fdd076311bc30ffb5592b1 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU'
 
-# **package model**
-    import "model"
+# **package notification**
+    import "notification"
 
 ```go
 func (h *Handler) GetConnection(c echo.Context) (err error)
