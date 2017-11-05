@@ -102,7 +102,10 @@ type FollowNotif struct {
 type Handler struct {
     DB              *mgo.Session
     DBName          string
-    NotifHandler    *notification.Handler
+    UserHandler		*user.Handler
+    TweetHandler	*tweet.Handler
+    CommentHandler	*comment.Handler
+    NotifHandler	*notification.Handler
 }
 ```
 
