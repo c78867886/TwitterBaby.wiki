@@ -109,6 +109,9 @@ type Handler struct {
 }
 ```
 
+# **package tweet**
+    import "tweet"
+
 ### Functions
 
 ```go
@@ -146,6 +149,20 @@ func (h *Handler) FetchTweetTimeLine(c echo.Context) (err error)
 > Sample call:  
 > curl -X GET 'http://127.0.0.1:1323/api/v1/tweettimeline/JasonHo?page=1&perpage=8' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDc2NTg3NzcsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.cxeHwH70xknAkfxX6G5YQtWbFvoB4bxVDRZRO0aJBIU'
 
+```go
+func (h *Handler) NewTweet(c echo.Context) (err error)
+```
+> NewTweet : Add one tweet for a specific user.  
+> URL: "/api/v1/newTweet"  
+> Method: POST  
+> Return 201 Created on success, along with the tweet data.  
+> Return 404 Not Found if the user is not in the database.  
+> Return 400 Bad Request if the content of the tweet is empty.  
+> Sample call:  
+> curl -X POST http://127.0.0.1:1323/api/v1/newTweet -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU' -d '{"message":"Test comment"}'
+
+# **package user**
+    import "user"
 
 ```go
 func (h *Handler) FetchUserInfo(c echo.Context) (err error)
@@ -191,18 +208,6 @@ func (h *Handler) Login(c echo.Context) (err error)
 > Return 401 Unauthorized if an account associated with the email address and password is not found.  
 > Sample call:  
 > curl -X POST http://localhost:1323/api/v1/login -H 'Content-Type: application/json' -d '{"email":"hojason117@gmail.com","password":"test1"}'
-
-```go
-func (h *Handler) NewTweet(c echo.Context) (err error)
-```
-> NewTweet : Add one tweet for a specific user.  
-> URL: "/api/v1/newTweet"  
-> Method: POST  
-> Return 201 Created on success, along with the tweet data.  
-> Return 404 Not Found if the user is not in the database.  
-> Return 400 Bad Request if the content of the tweet is empty.  
-> Sample call:  
-> curl -X POST http://127.0.0.1:1323/api/v1/newTweet -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU' -d '{"message":"Test comment"}'
 
 ```go
 func (h *Handler) ShowFollower(c echo.Context) (err error)
@@ -262,6 +267,9 @@ func (h *Handler) UpdateProfilePicture(c echo.Context) (err error)
 > Return 404 Not Found if the user is not in the database.  
 > Sample call:  
 > curl -X POST http://localhost:1323/api/v1/updateProfilePic -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00' -d '{"picture":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY"}'
+
+# **package comment**
+    import "comment"
 
 ```go
 func (h *Handler) NewComment(c echo.Context) (err error)
