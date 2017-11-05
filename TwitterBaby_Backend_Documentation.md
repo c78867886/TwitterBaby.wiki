@@ -302,7 +302,7 @@ func (h *Handler) GetConnection(c echo.Context) (err error)
 # **Notifications**
 
 ### On Connect
-> After a websocket connection is established, the server will dump all unacked notifications to the browser, in timestamp descending order(newest first).  
+> After a websocket connection is established, the server will dump all unacked notifications to the browser, in timestamp ascending order(oldest first).  
 
 ### New Tweet
 > Whenever there is a new tweet from any of the followees of the current user, the server will push a new tweet notification to the current user's browser.  
