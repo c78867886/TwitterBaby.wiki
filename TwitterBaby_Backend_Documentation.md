@@ -274,9 +274,10 @@ func (h *Handler) UpdateProfilePicture(c echo.Context) (err error)
 func (h *Handler) NewComment(c echo.Context) (err error)
 ```
 > NewComment : Add one comment for a specific tweet.
-> URL: "/api/v1/newTweet"  
-> Method: POST  
-> Return 201 Created on success, along with the comment data.  
+> URL: "/api/v1/newcomment/:tweet"
+> Method: POST
+> Return 200 Created on success, along with the comment data.
+> Return 404 Not Found if the tweetID is not in the database.
 > Return 400 Bad Request if the content of the comment is empty.  
 > Sample call:  
 > curl -X POST http://127.0.0.1:1323/api/v1/newcomment/59fdd076311bc30ffb5592b1 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU' -d '{"message":"Are your kidding me?"}'
