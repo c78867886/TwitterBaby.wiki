@@ -155,8 +155,7 @@ func (h *Handler) NewTweet(c echo.Context) (err error)
 > NewTweet : Add one tweet for a specific user.  
 > URL: "/api/v1/newTweet"  
 > Method: POST  
-> Return 201 Created on success, along with the tweet data.  
-> Return 404 Not Found if the user is not in the database.  
+> Return 201 Created on success, along with the tweet data.    
 > Return 400 Bad Request if the content of the tweet is empty.  
 > Sample call:  
 > curl -X POST http://127.0.0.1:1323/api/v1/newTweet -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU' -d '{"message":"Test comment"}'
