@@ -1,3 +1,13 @@
+### Show/Edit Comment  for tweets <dilog, show in real time>
+This function allows users to show and post comments for tweets.
+- One [show comments] icon button at the bottom of the tweet card can be triggered to open a dialog. 
+- The dialog will show the tweet in the top, the text area in the middle, the comment list in the bottom.
+- The text area in the middle is used for adding a comment.
+- If a comment is added, the new comment will show in comment list immediately.
+
+
+***
+
 ### Sign Up Component
 **Input Field:** username, email, first name, last name, password
 
