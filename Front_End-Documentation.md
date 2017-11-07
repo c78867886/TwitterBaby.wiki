@@ -22,6 +22,9 @@ Any rule is broken, a red error message will be displayed on the screen and [Sig
 If sign up is successful, the input data will be stored in the Mongo DB in the backend. Then the web page will navigate to the login web page after three seconds.
 
 
+***
+
+
 ### Log in Component
 **Input Field:** email, password
 If log in failure, a red error message will be displayed on the screen.
