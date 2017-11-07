@@ -1,14 +1,20 @@
-### Show/Edit Comment  for tweets <dilog, show in real time>
+### Function: Show/Edit Comment  for tweets <dilog, show in real time>
 This function allows users to show and post comments for tweets.
 - One [show comments] icon button at the bottom of the tweet card can be triggered to open a dialog. 
 - The dialog will show the tweet in the top, the text area in the middle, the comment list in the bottom.
 - The text area in the middle is used for adding a comment.
 - If a comment is added, the new comment will show in comment list immediately.
 
+***
+### Function: User profile
+- Navigate to the user profile webpage by clicking the right-up corner button [user profile].
+- In the user profile webpage, user info will be displayed.
+- [Edit Profile] button which is on the right side of the webpage allows users to edit their profiles.
+- A pop-up dialog will be triggered after clicking the [Edit profile] button.
+- First Name, Last Name, Email, Bio are allowed to change/update.
 
 ***
-
-### Sign Up Component
+### Function: Sign Up
 **Input Field:** username, email, first name, last name, password
 
 * **User name rule**: required, [\\w\\-\\s\\/+. It cannot contain charactors like ‘@’, ‘*’ etc.
@@ -23,9 +29,7 @@ If sign up is successful, the input data will be stored in the Mongo DB in the b
 
 
 ***
-
-
-### Log in Component
+### Function Log in Function
 **Input Field:** email, password
 If log in failure, a red error message will be displayed on the screen.
 If log in successfully, the user will be navigated to the user's homepage.
