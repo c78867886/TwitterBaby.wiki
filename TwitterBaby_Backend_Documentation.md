@@ -26,6 +26,7 @@ type Tweet struct {
     From        string        `json:"from,omitempty" bson:"from,omitempty"`
     Message     string        `json:"message" bson:"message"`
     Numcomment  int           `json:"numcomment" bson:"numcomment"`
+    Picture     string        `json:"picture" bson:"picture"`
     Timestamp   time.Time     `json:"timestamp,omitempty" bson:"timestamp"`
 }
 ```
