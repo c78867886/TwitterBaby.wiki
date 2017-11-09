@@ -15,6 +15,6 @@ Welcome to the TwitterBaby wiki!
 * 8-user profiles
 * 9-Unfollow
 * 10-Comment tweets
-* 11-Search
-* 12-Retweet tweets
+* 11-Notification
+
 
