@@ -33,3 +33,9 @@ If sign up is successful, the input data will be stored in the Mongo DB in the b
 **Input Field:** email, password
 If log in failure, a red error message will be displayed on the screen.
 If log in successfully, the user will be navigated to the user's homepage.
+
+***
+### Function: Search Friend
+**Input Field:** friend's username
+If friend searched is in the database, the page will show the user's home page.
+If friend searched is not in the database, the page will be a 404 not found page.
