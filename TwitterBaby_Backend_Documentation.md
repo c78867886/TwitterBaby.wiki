@@ -4,20 +4,19 @@
     r to reconstruct testing database
 
 # **REST APIs**
----
-#### ***Root URL***
+### ***Root URL***
 ```/api/v1```
 
-#### **FetchUserInfo**
+### **FetchUserInfo**
 Return user info for a specific user, and whether it is followed by the current user.
-##### URL
+#### URL
 ```/userInfo/:username```
-##### Method
+#### Method
 ```GET```
-##### URL Params
+#### URL Params
 ```username = [alphanumeric]```
-##### Success Response
-**Code:** 200 OK 
+#### Success Response
+**Code:** 200 OK  
 **Content:**
 ```
 {
@@ -34,7 +33,7 @@ Return user info for a specific user, and whether it is followed by the current 
     "followed": true
 }
 ```
-##### Error Response
+#### Error Response
 **Code:** 404 Not Found (If the user is not in the database.)  
 **Content:**
 ```
@@ -42,11 +41,11 @@ Return user info for a specific user, and whether it is followed by the current 
     "message": "User does not exist."
 }
 ```
-##### Sample call:  
+#### Sample call:  
 ```
 curl -X GET http://localhost:1323/api/v1/userInfo/TomRiddle -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1MzQ1NTgsInVzZXJuYW1lIjoiSmFzb25IbyJ9.0hr1JjZCKaBuL1-pn7ddzkUUbxCIKHddhsx56IUYXeA'
 ```
-##### Notes
+#### Notes
 \# *Response does not include the full list of followers and following, only the counts.*
 
 
