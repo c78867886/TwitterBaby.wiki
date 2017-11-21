@@ -3,117 +3,53 @@
     i to reconstruct database to default (w/ some initial collections)
     r to reconstruct testing database
 
-# **package model**
-    import "model"
+# **REST APIs**
+---
+#### ***Root URL***
+```/api/v1```
 
-### CONST
-```go
-UserCollection = "users"
-CommentCollection = "comments"
-TweetCollection = "tweets"
-NotificationCollection = "notifications"
-NewTweetType = "NewTweet"
-FollowType = "Follow"
+#### **FetchUserInfo**
+Return user info for a specific user, and whether it is followed by the current user.
+##### URL
+```/userInfo/:username```
+##### Method
+```GET```
+##### URL Params
+```username = [alphanumeric]```
+##### Success Response
+**Code:** 200 OK 
+**Content:**
 ```
-
-### TYPES
-
-> Tweet : Data structure that holds a single tweet.
-```go
-type Tweet struct {
-    ID          bson.ObjectId `json:"id" bson:"_id"`
-    Owner       string        `json:"owner" bson:"owner"`
-    From        string        `json:"from,omitempty" bson:"from,omitempty"`
-    Message     string        `json:"message" bson:"message"`
-    Numcomment  int           `json:"numcomment" bson:"numcomment"`
-    Picture     string        `json:"picture" bson:"picture"`
-    Timestamp   time.Time     `json:"timestamp,omitempty" bson:"timestamp"`
+{
+    "userinfo": {
+        "username": "TomRiddle",
+        "firstname": "Tom",
+        "lastname": "Riddle",
+        "email": "triddle@gmail.com",
+        "bio": "Hi everyone, this is Lord Voldemort.",
+        "tag": "Voldemort"
+    },
+    "followercount": 12,
+    "followingcount": 5,
+    "followed": true
 }
 ```
-
-> User : Data structure that holds a single user.
-```go
-type User struct {
-    ID        bson.ObjectId `json:"-" bson:"_id"`
-    Username  string        `json:"username" bson:"username"`                       // unique
-    FirstName string        `json:"firstname" bson:"firstname"`
-    LastName  string        `json:"lastname,omitempty" bson:"lastname,omitempty"`
-    Password  string        `json:"password,omitempty" bson:"password"`
-    Email     string        `json:"email" bson:"email"`                             // unique
-    Followers []string      `json:"followers,omitempty" bson:"followers,omitempty"`
-    Following []string      `json:"following,omitempty" bson:"following,omitempty"`
-    Bio       string        `json:"bio,omitempty" bson:"bio,omitempty"`
-    Tag       string        `json:"tag,omitempty" bson:"tag,omitempty"`
-    Picture   string        `json:"picture,omitempty" bson:"picture,omitempty"`
-    Token     string        `json:"token,omitempty" bson:"-"`
+##### Error Response
+**Code:** 404 Not Found (If the user is not in the database.)  
+**Content:**
+```
+{
+    "message": "User does not exist."
 }
 ```
-
-> Comment : Data structure that holds a single comment.
-```go
-type Comment struct {
-    ID              bson.ObjectId   `json:"id" bson:"_id"`
-    FromTweetID     string          `json:"fromtweetid" bson:"fromtweetid"`
-    FromUsername        string      `json:"fromusername,omitempty" bson:"fromusername,omitempty"`
-    Message         string          `json:"message" bson:"message"`
-    Timestamp   time.Time           `json:"timestamp,omitempty" bson:"timestamp"`
-}
+##### Sample call:  
 ```
-
-> Individual : Data structure that contains notifications for a single user.
-```go
-type Individual struct {
-    ID              bson.ObjectId   `bson:"_id"`
-    Username        string          `bson:"username"`
-    Notifications   []Notification  `bson:"notifications"`
-}
+curl -X GET http://localhost:1323/api/v1/userInfo/TomRiddle -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1MzQ1NTgsInVzZXJuYW1lIjoiSmFzb25IbyJ9.0hr1JjZCKaBuL1-pn7ddzkUUbxCIKHddhsx56IUYXeA'
 ```
+##### Notes
+\# *Response does not include the full list of followers and following, only the counts.*
 
-> Notification : Data structure that holds a notification.
-```go
-type Notification struct {
-    Timestamp   time.Time   `bson:"timestamp"`
-    Type        string      `bson:"type"`
-    Detail      interface{} `bson:"detail"`
-}
-```
 
-> NewTweetNotif : Data structure that holds a new tweet notification.
-```go
-type NewTweetNotif struct {
-    Publisher   string      `bson:"publisher"`
-}
-```
-
-> FollowNotif : Data structure that holds a follow notification.
-```go
-type FollowNotif struct {
-    Followee    string      `bson:"followee"`
-    Follower    string      `bson:"follower"`
-}
-```
-
-# **package handler**
-    import "handler"
-
-### TYPES
-
-> Handler : Handler for dealing with requests.
-```go
-type Handler struct {
-    DB              *mgo.Session
-    DBName          string
-    UserHandler		*user.Handler
-    TweetHandler	*tweet.Handler
-    CommentHandler	*comment.Handler
-    NotifHandler	*notification.Handler
-}
-```
-
-# **package tweet**
-    import "tweet"
-
-### Functions
 
 ```go
 func (h *Handler) DeleteTweet(c echo.Context) (err error)
@@ -161,21 +97,6 @@ func (h *Handler) NewTweet(c echo.Context) (err error)
 > Return 400 Bad Request if the image is larger than 10 MB.
 > Sample call:  
 > curl -X POST http://127.0.0.1:1323/api/v1/newTweet -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU' -d '{"message":"Test comment"}'
-
-# **package user**
-    import "user"
-
-```go
-func (h *Handler) FetchUserInfo(c echo.Context) (err error)
-```
-> FetchUserInfo : Return user info for a specific user, and whether it is followed by the current user.  
-> \# Response does not include the full list of followers and following, only the counts.  
-> URL: "/api/v1/userInfo/:username"  
-> Method: GET  
-> Return 200 OK on success.  
-> Return 404 Not Found if the user is not in the database.  
-> Sample call:  
-> curl -X GET http://localhost:1323/api/v1/userInfo/JasonHo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
 
 ```go
 func (h *Handler) Follow(c echo.Context) (err error)
@@ -295,9 +216,6 @@ func (h *Handler) FetchComment (c echo.Context) (err error)
 > Sample call:  
 > curl -X GET http://127.0.0.1:1323/api/v1/fetchcomment/59fdd076311bc30ffb5592b1 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU'
 
-# **package notification**
-    import "notification"
-
 ### Functions
 
 ```go
@@ -331,14 +249,3 @@ func (h *Handler) GetConnection(c echo.Context) (err error)
 > If a client sends a clear notifications message to the server, the server will then remove all notifications from the unacked notification list.  
 > Message type: Text  
 > Sample message: "Clear notifications."  
-
-# **Tips for Go**
-* Don’t name a function starting with a capital letter if you don’t need to export it.
-* Use godoc command to automatically generate documentation.
-
-# **Tips for backend**
-* [echo Twitter cookbook](https://github.com/labstack/echox/tree/master/cookbook/twitter)
-* [Post v.s. Put](https://stackoverflow.com/questions/630453/put-vs-post-in-rest)
-* [REST API Documentation](https://bocoup.com/blog/documenting-your-api)
-* [QueryParam vs PathParam](https://stackoverflow.com/questions/11552248/when-to-use-queryparam-vs-pathparam)
-* [path params vs. query params in a RESTful API](https://stackoverflow.com/questions/30967822/when-do-i-use-path-params-vs-query-params-in-a-restful-api)
