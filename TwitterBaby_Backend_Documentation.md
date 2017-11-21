@@ -1,3 +1,7 @@
+# **Table of Contents**
+* [Basic Server Operation](#basic-server-operation)
+* [REST API](#rest-api)
+
 # **Basic Server Operation**
     q to shutdown server
     i to reconstruct database to default (w/ some initial collections)
