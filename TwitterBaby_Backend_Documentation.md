@@ -16,8 +16,8 @@ Return user info for a specific user, and whether it is followed by the current 
 #### URL Params
 ```username = [alphanumeric]```
 #### Success Response
-**Code:** 200 OK  
-**Content:**
+***Code:*** 200 OK  
+***Content:***
 ```
 {
     "userinfo": {
@@ -34,8 +34,8 @@ Return user info for a specific user, and whether it is followed by the current 
 }
 ```
 #### Error Response
-**Code:** 404 Not Found (If the user is not in the database.)  
-**Content:**
+***Code:*** 404 Not Found (If the user is not in the database.)  
+***Content:***
 ```
 {
     "message": "User does not exist."
