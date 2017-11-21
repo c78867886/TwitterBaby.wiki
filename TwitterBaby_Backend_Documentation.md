@@ -177,9 +177,9 @@ curl -X POST http://localhost:1323/api/v1/login -H 'Content-Type: application/js
 ---
 ### **Signup**
 Create an user instance.
-### URL
+#### URL
 ```/api/v1/signup```
-### Method
+#### Method
 ```POST```
 #### Data Params
 ```
@@ -235,9 +235,9 @@ curl -X POST http://localhost:1323/api/v1/signup -H 'Content-Type: application/j
 ---
 ### **ShowFollower**
 Return the follower list for a specific user, along with some followers info.
-### URL
+#### URL
 ```/api/v1/showFollower/:username```
-### Method
+#### Method
 ```GET```
 #### URL Params
 ```username = [alphanumeric]```
@@ -276,9 +276,9 @@ curl -X GET http://localhost:1323/api/v1/showFollower/TomRiddle -H 'Authorizatio
 ---
 ### **ShowFollowing**
 Return the following list for a specific user, along with some followings info.
-### URL
+#### URL
 ```/api/v1/showFollowing/:username```
-### Method
+#### Method
 ```GET```
 #### URL Params
 ```username = [alphanumeric]```
@@ -316,9 +316,9 @@ curl -X GET http://localhost:1323/api/v1/showFollowing/TomRiddle -H 'Authorizati
 ---
 ### **UpdateUserInfo**
 Update a user's info, only firstname, lastname, bio, and tag are allowed to be modified.
-### URL
+#### URL
 ```/api/v1/updateUserInfo```
-### Method
+#### Method
 ```POST```
 #### Data Params
 ```
@@ -433,7 +433,7 @@ Upgrade a client connection to websocket.
 #### Method
 ```GET```
 #### URL Params
-```username = [alphanumeric]```
+```username = [alphanumeric]```  
 ***Code:*** 201 Created on success  
 ***Content:*** user data  
 ```
@@ -540,20 +540,35 @@ func (h *Handler) FetchComment (c echo.Context) (err error)
 
 # **Notifications**
 
-### On Connect
-> After a websocket connection is established, the server will dump all unacked notifications to the browser, in timestamp ascending order(oldest first).  
+### **On Connect**
+After a websocket connection is established, the server will dump all unacked notifications to the browser, in timestamp ascending order(oldest first).  
 
-### New Tweet
-> Whenever there is a new tweet from any of the followees of the current user, the server will push a new tweet notification to the current user's browser.  
-> Message type: Text  
-> Sample message: "New tweets."  
+---
+### **New Tweet**
+Whenever there is a new tweet from any of the followees of the current user, the server will push a new tweet notification to the current user's browser.  
+#### Message type
+```Text```  
+#### Sample message
+```"New tweets."```  
 
-### Follow
-> Whenever a new follower follows the current user, the server will push a follow notification to the current user's browser, containing the timestamp and the follower.  
-> Message type: JSON  
-> Sample message: {"timestamp":"2017-11-04T18:13:03.902-04:00","type":"Follow","detail":"TomRiddle"}  
+---
+### **Follow**
+Whenever a new follower follows the current user, the server will push a follow notification to the current user's browser, containing the timestamp and the follower.  
+#### Message type
+```JSON```  
+#### Sample message
+```
+{
+    "timestamp":"2017-11-04T18:13:03.902-04:00",
+    "type":"Follow",
+    "detail":"TomRiddle"
+}  
+```
 
-### Clear notifications
-> If a client sends a clear notifications message to the server, the server will then remove all notifications from the unacked notification list.  
-> Message type: Text  
-> Sample message: "Clear notifications."  
+---
+### **Clear notifications**
+If a client sends a clear notifications message to the server, the server will then remove all notifications from the unacked notification list.  
+#### Message type
+```Text```
+#### Sample message
+```"Clear notifications."```
