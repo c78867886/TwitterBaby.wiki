@@ -195,16 +195,16 @@ Create an user instance.
 }
 ```
 ###### Fields
-| Parameter     | Description           | Type         | Required  |
-| ------------- |:---------------------:|:------------:|:---------:|
-| username      | user's email address  | alphanumeric | Yes       |
-| firstname     | user's firstname      | alphanumeric | Yes       |
-| lastname      | user's lastname       | alphanumeric | No        |
-| password      | user's password       | alphanumeric | Yes       |
-| email         | user's email          | alphanumeric | Yes       |
-| bio           | user's biography      | alphanumeric | No        |
-| tag           | user's personal tag   | alphanumeric | No        |
-| picture       | user's picture        | alphanumeric | No        |
+| Parameter     | Description           | Type           | Required  |
+| ------------- |:---------------------:|:--------------:|:---------:|
+| username      | user's email address  | alphanumeric   | Yes       |
+| firstname     | user's firstname      | alphanumeric   | Yes       |
+| lastname      | user's lastname       | alphanumeric   | No        |
+| password      | user's password       | alphanumeric   | Yes       |
+| email         | user's email          | alphanumeric   | Yes       |
+| bio           | user's biography      | alphanumeric   | No        |
+| tag           | user's personal tag   | alphanumeric   | No        |
+| picture       | user's picture        | base 64 string | No        |
 #### Success Response
 ***Code:*** 201 Created  
 ***Content:*** user data  
@@ -239,11 +239,38 @@ Return the follower list for a specific user, along with some followers info.
 ```/api/v1/showFollower/:username```
 ### Method
 ```GET```
-> Return 200 OK on success.  
-> Return 404 Not Found if the user is not in the database.  
+#### URL Params
+```username = [alphanumeric]```
+#### Success Response
+***Code:*** 200 OK  
+***Content:*** followers' info
+```
+[
+    {
+        "username": "JasonHo",
+        "firstname": "Jason",
+        "lastname": "Hoo",
+        "bio": "Jason Ho is unstoppable!"
+    },
+    {
+        "username": "TomRiddle",
+        "firstname": "Tom",
+        "lastname": "Riddle",
+        "bio": "Hi everyone, this is Lord Voldemort."
+    }
+]
+```
+#### Error Response
+***Code:*** 404 Not Found (If the user is not in the database.)  
+***Content:***  
+```
+{
+    "message": "User does not exist."
+}
+```
 #### Sample call:
 ```
-curl -X GET http://localhost:1323/api/v1/showFollower/TomRiddle -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
+curl -X GET http://localhost:1323/api/v1/showFollower/TomRiddle -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1MzQ1NTgsInVzZXJuYW1lIjoiSmFzb25IbyJ9.0hr1JjZCKaBuL1-pn7ddzkUUbxCIKHddhsx56IUYXeA'
 ```
 
 ---
@@ -252,12 +279,38 @@ Return the following list for a specific user, along with some followings info.
 ### URL
 ```/api/v1/showFollowing/:username```
 ### Method
-```GET```  
-> Return 200 OK on success.  
-> Return 404 Not Found if the user is not in the database.  
+```GET```
+#### URL Params
+```username = [alphanumeric]```
+#### Success Response
+***Code:*** 200 OK  
+***Content:*** followings' info
+```
+[
+    {
+        "username": "TomRiddle",
+        "firstname": "Tom",
+        "lastname": "Riddle",
+        "bio": "Hi everyone, this is Lord Voldemort."
+    },
+    {
+        "username": "test115415",
+        "firstname": "Jason",
+        "lastname": "He"
+    }
+]
+```
+#### Error Response
+***Code:*** 404 Not Found (If the user is not in the database.)  
+***Content:***  
+```
+{
+    "message": "User does not exist."
+}
+```
 #### Sample call:
 ```
-curl -X GET http://localhost:1323/api/v1/showFollowing/TomRiddle -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
+curl -X GET http://localhost:1323/api/v1/showFollowing/TomRiddle -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1MzQ1NTgsInVzZXJuYW1lIjoiSmFzb25IbyJ9.0hr1JjZCKaBuL1-pn7ddzkUUbxCIKHddhsx56IUYXeA'
 ```
 
 ---
