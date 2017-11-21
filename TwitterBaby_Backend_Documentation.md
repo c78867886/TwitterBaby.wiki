@@ -1,6 +1,22 @@
 # **Table of Contents**
 * [Basic Server Operation](#basic-server-operation)
 * [REST API](#rest-api)
+    * [Authorization](#authorization)
+    * [FetchUserInfo](#fetchuserinfo)
+    * [Follow](#follow)
+    * [Unfollow](#unfollow)
+    * [Login](#login)
+    * [Signup](#signup)
+    * [ShowFollower](#showfollower)
+    * [ShowFollowing](#showfollowing)
+    * [UpdateUserInfo](#updateuserinfo)
+    * [UpdateProfilePicture](#updateprofilepicture)
+    * [GetWSConnection](#getwsconnection)
+* [Notifications](#notifications)
+    * [On Connect](#on-connect)
+    * [New Tweet](#new-tweet)
+    * [Follow](#follow)
+    * [Clear notifications](#clear-notifications)
 
 # **Basic Server Operation**
     q to shutdown server
@@ -570,7 +586,7 @@ Whenever a new follower follows the current user, the server will push a follow 
 ```
 
 ---
-### **Clear notifications**
+### **Clear Notifications**
 If a client sends a clear notifications message to the server, the server will then remove all notifications from the unacked notification list.  
 #### Message type
 ```Text```
