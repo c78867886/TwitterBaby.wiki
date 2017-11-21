@@ -6,7 +6,7 @@
 # **REST APIs**
 ### ***Root URL***
 ```/api/v1```
-
+---
 ### **FetchUserInfo**
 Return user info for a specific user, and whether it is followed by the current user.
 #### URL
