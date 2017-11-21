@@ -15,7 +15,7 @@
 * [Notifications](#notifications)
     * [On Connect](#on-connect)
     * [New Tweet](#new-tweet)
-    * [Follow](#follow)
+    * [New Follower](#new-follower)
     * [Clear notifications](#clear-notifications)
 
 # **Basic Server Operation**
@@ -572,7 +572,7 @@ Whenever there is a new tweet from any of the followees of the current user, the
 ```"New tweets."```  
 
 ---
-### **Follow**
+### **New Follower**
 Whenever a new follower follows the current user, the server will push a follow notification to the current user's browser, containing the timestamp and the follower.  
 #### Message type
 ```JSON```  
