@@ -6,6 +6,7 @@
 # **REST APIs**
 ### ***Root URL***
 ```/api/v1```
+
 ---
 ### **FetchUserInfo**
 Return user info for a specific user, and whether it is followed by the current user.
@@ -47,7 +48,7 @@ curl -X GET http://localhost:1323/api/v1/userInfo/TomRiddle -H 'Content-Type: ap
 ```
 #### Notes
 \# *Response does not include the full list of followers and following, only the counts.*
-
+---
 
 
 ```go
