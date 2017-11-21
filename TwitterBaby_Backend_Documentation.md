@@ -3,15 +3,19 @@
     i to reconstruct database to default (w/ some initial collections)
     r to reconstruct testing database
 
-# **REST APIs**
-### ***Root URL***
-```/api/v1```
+# **REST API**
+### ***Authentication***
+All routes except Login, Signup and GetWSConnection, need to have a Authorization header, which contains a JWT.  
+###### Example
+```
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1MzQ1NTgsInVzZXJuYW1lIjoiSmFzb25IbyJ9.0hr1JjZCKaBuL1-pn7ddzkUUbxCIKHddhsx56IUYXeA
+```
 
 ---
 ### **FetchUserInfo**
 Return user info for a specific user, and whether it is followed by the current user.
 #### URL
-```/userInfo/:username```
+```/api/v1/userInfo/:username```
 #### Method
 ```GET```
 #### URL Params
@@ -36,7 +40,7 @@ Return user info for a specific user, and whether it is followed by the current 
 ```
 #### Error Response
 ***Code:*** 404 Not Found (If the user is not in the database.)  
-***Content:***
+***Content:***  
 ```
 {
     "message": "User does not exist."
@@ -53,15 +57,14 @@ curl -X GET http://localhost:1323/api/v1/userInfo/TomRiddle -H 'Content-Type: ap
 ### **Follow**
 Add a specific username to the current user's following set, and add current user to that user's follower list.
 #### URL
-```/follow/:username```
+```/api/v1/follow/:username```
 #### Method
 ```POST``` 
 #### URL Params
 ```username = [alphanumeric]```
 #### Success Response
-***Code:*** 200 OK
-***Content:***
-user's following list
+***Code:*** 200 OK  
+***Content:*** user's following list  
  ```
  [
     "JasonHe",
@@ -73,7 +76,7 @@ user's following list
  ```
  #### Error Response
 ***Code:*** 404 Not Found (If the user is not in the database.)  
-***Content:***
+***Content:***  
 ```
 {
     "message": "User does not exist."
@@ -88,15 +91,14 @@ curl -X POST http://localhost:1323/api/v1/follow/JasonHo -H 'Content-Type: appli
 ### **Unfollow**
 Remove a specific username from the current user's following set, and remove current user from that user's follower list.
 #### URL
-```/unfollow/:username```
+```/api/v1/unfollow/:username```
 #### Method
 ```POST```
 #### URL Params
 ```username = [alphanumeric]```
 #### Success Response
-***Code:*** 200 OK
-***Content:***
-user's following list
+***Code:*** 200 OK  
+***Content:*** user's following list  
  ```
  [
     "JasonHe",
@@ -107,7 +109,7 @@ user's following list
  ```
  #### Error Response
 ***Code:*** 404 Not Found (If the user is not in the database.)  
-***Content:***
+***Content:***  
 ```
 {
     "message": "User does not exist."
@@ -122,7 +124,7 @@ curl -X POST http://localhost:1323/api/v1/unfollow/JasonHo -H 'Content-Type: app
 ### **Login**
 Login to an account associated with the email address and the password.
 #### URL
-```/login```
+```/api/v1/login```
 #### Method
 ```POST```
 #### Data Params
@@ -137,7 +139,7 @@ curl -X POST http://localhost:1323/api/v1/login -H 'Content-Type: application/js
 ### **ShowFollower**
 Return the follower list for a specific user, along with some followers info.
 ### URL
-```/showFollower/:username```
+```/api/v1/showFollower/:username```
 ### Method
 ```GET```
 > Return 200 OK on success.  
@@ -151,7 +153,7 @@ curl -X GET http://localhost:1323/api/v1/showFollower/TomRiddle -H 'Authorizatio
 ### **ShowFollowing**
 Return the following list for a specific user, along with some followings info.
 ### URL
-```/showFollowing/:username```
+```/api/v1/showFollowing/:username```
 ### Method
 ```GET```  
 > Return 200 OK on success.  
@@ -165,7 +167,7 @@ curl -X GET http://localhost:1323/api/v1/showFollowing/TomRiddle -H 'Authorizati
 ### **Signup**
 Create an user instance.
 ### URL
-```/signup```
+```/api/v1/signup```
 ### Method
 ```POST```  
 > Return 201 Created on success, along with the user data.  
@@ -179,7 +181,7 @@ curl -X POST http://localhost:1323/api/v1/signup -H 'Content-Type: application/j
 ### **UpdateUserInfo**
 Update a user's info, only firstname, lastname, bio, and tag are allowed to be modified.
 ### URL
-```/updateUserInfo```
+```/api/v1/updateUserInfo```
 ### Method
 ```POST```
 > Return 200 OK on success, along with the user data.  
@@ -196,7 +198,7 @@ curl -X POST http://localhost:1323/api/v1/updateUserInfo -H 'Content-Type: appli
 ### **UpdateProfilePicture**
 Update a user's profile picture, or remove profile picture by sending an empty string.
 #### URL
-```/updateProfilePic```  
+```/api/v1/updateProfilePic```  
 #### Method
 ```POST```
 > Return 201 Created on success, along with the user data.  
@@ -213,7 +215,7 @@ curl -X POST http://localhost:1323/api/v1/updateProfilePic -H 'Content-Type: app
 ### **GetConnection**
 Upgrade a client connection to websocket.
 #### URL
-```/ws/:username```
+```/api/v1/ws/:username```
 #### Method
 ```GET```  
 > Return 201 Created on success, along with the user data.  
