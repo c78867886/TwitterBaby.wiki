@@ -4,7 +4,7 @@
     r to reconstruct testing database
 
 # **REST API**
-### ***Authentication***
+### ***Authorization***
 All routes except Login, Signup and GetWSConnection, need to have a Authorization header, which contains a JWT.  
 ###### Example
 ```
@@ -74,7 +74,7 @@ Add a specific username to the current user's following set, and add current use
     "JasonHo"
 ]
  ```
- #### Error Response
+#### Error Response
 ***Code:*** 404 Not Found (If the user is not in the database.)  
 ***Content:***  
 ```
@@ -107,7 +107,7 @@ Remove a specific username from the current user's following set, and remove cur
     "JasonHo"
 ]
  ```
- #### Error Response
+#### Error Response
 ***Code:*** 404 Not Found (If the user is not in the database.)  
 ***Content:***  
 ```
@@ -128,11 +128,108 @@ Login to an account associated with the email address and the password.
 #### Method
 ```POST```
 #### Data Params
-> Return 200 OK on success, along with the user data, which now contains a token.
-> Return 401 Unauthorized if an account associated with the email address and password is not found.  
+```
+{
+    "email":"hojason117@gmail.com",
+    "password":"test1"
+}
+```
+###### Fields
+| Parameter     | Description           | Type         | Required  |
+| ------------- |:---------------------:|:------------:|:---------:|
+| email         | user's email address  | alphanumeric | Yes       |
+| password      | user's password       | alphanumeric | Yes       |
+#### Success Response
+***Code:*** 200 OK  
+***Content:*** user data (contains a JWT)
+```
+{
+    "username": "JasonHo",
+    "firstname": "Jason",
+    "lastname": "Hoo",
+    "email": "hojason117@gmail.com",
+    "followers": [
+        "MarsLee",
+        "TomRiddle"
+    ],
+    "following": [
+        "JasonHe",
+        "MarsLee",
+        "TomRiddle",
+    ],
+    "bio": "Jason Ho is unstoppable!",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1MzQ1NTgsInVzZXJuYW1lIjoiSmFzb25IbyJ9.0hr1JjZCKaBuL1-pn7ddzkUUbxCIKHddhsx56IUYXeA"
+}
+```
+#### Error Response
+***Code:*** 401 Unauthorized (If an account associated with the email address and password is not found.)  
+***Content:***  
+```
+{
+    "message": "Invalid email or password."
+}
+```
 #### Sample call:
 ```
 curl -X POST http://localhost:1323/api/v1/login -H 'Content-Type: application/json' -d '{"email":"hojason117@gmail.com","password":"test1"}'
+```
+
+---
+### **Signup**
+Create an user instance.
+### URL
+```/api/v1/signup```
+### Method
+```POST```
+#### Data Params
+```
+{
+    "username":"eve",
+    "firstname":"Evelyn",
+    "lastname":"Clarkson",
+    "password":"pass",
+    "email":"eve@gmail.com",
+    "bio":"Hi, this is Evelyn!",
+    "tag":"Angel",
+    "picture":"GVk/1ysJQC/DxcdC2QMQ6J/tylP77IEUsm3WnppWFoQsVuuNp/VqQRAMm8jT"
+}
+```
+###### Fields
+| Parameter     | Description           | Type         | Required  |
+| ------------- |:---------------------:|:------------:|:---------:|
+| username      | user's email address  | alphanumeric | Yes       |
+| firstname     | user's firstname      | alphanumeric | Yes       |
+| lastname      | user's lastname       | alphanumeric | No        |
+| password      | user's password       | alphanumeric | Yes       |
+| email         | user's email          | alphanumeric | Yes       |
+| bio           | user's biography      | alphanumeric | No        |
+| tag           | user's personal tag   | alphanumeric | No        |
+| picture       | user's picture        | alphanumeric | No        |
+#### Success Response
+***Code:*** 201 Created  
+***Content:*** user data  
+```
+{
+    "username": "eve",
+    "firstname": "Evelyn",
+    "lastname":"Clarkson",
+    "email":"eve@gmail.com",
+    "bio":"Hi, this is Evelyn!",
+    "tag":"Angel",
+    "picture":"GVk/1ysJQC/DxcdC2QMQ6J/tylP77IEUsm3WnppWFoQsVuuNp/VqQRAMm8jT"
+}
+```
+#### Error Response
+***Code:*** 400 Bad Request (If one of username, firstname, email, password is empty, or username, email already used.)  
+***Content:***  
+```
+{
+    "message": "Username or email already used."
+}
+```
+#### Sample call:
+```
+curl -X POST http://localhost:1323/api/v1/signup -H 'Content-Type: application/json' -d '{"username":"eve","firstname":"Evelyn","password":"pass","email":"eve@gmail.com"}'
 ```
 
 ---
@@ -161,20 +258,6 @@ Return the following list for a specific user, along with some followings info.
 #### Sample call:
 ```
 curl -X GET http://localhost:1323/api/v1/showFollowing/TomRiddle -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
-```
-
----
-### **Signup**
-Create an user instance.
-### URL
-```/api/v1/signup```
-### Method
-```POST```  
-> Return 201 Created on success, along with the user data.  
-> Return 400 Bad Request if one of username, firstname, email, password is empty, or username, email already used.  
-#### Sample call:
-```
-curl -X POST http://localhost:1323/api/v1/signup -H 'Content-Type: application/json' -d '{"username":"eve","firstname":"Evelyn","password":"pass","email":"eve@gmail.com"}'
 ```
 
 ---
