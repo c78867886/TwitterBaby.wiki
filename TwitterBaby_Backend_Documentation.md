@@ -42,13 +42,187 @@ Return user info for a specific user, and whether it is followed by the current 
     "message": "User does not exist."
 }
 ```
-#### Sample call:  
+#### Sample call: 
 ```
 curl -X GET http://localhost:1323/api/v1/userInfo/TomRiddle -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1MzQ1NTgsInVzZXJuYW1lIjoiSmFzb25IbyJ9.0hr1JjZCKaBuL1-pn7ddzkUUbxCIKHddhsx56IUYXeA'
 ```
 #### Notes
 \# *Response does not include the full list of followers and following, only the counts.*
+
 ---
+### **Follow**
+Add a specific username to the current user's following set, and add current user to that user's follower list.
+#### URL
+```/follow/:username```
+#### Method
+```POST``` 
+#### URL Params
+```username = [alphanumeric]```
+#### Success Response
+***Code:*** 200 OK
+***Content:***
+user's following list
+ ```
+ [
+    "JasonHe",
+    "MarsLee",
+    "TomRiddle",
+    "test115415",
+    "JasonHo"
+]
+ ```
+ #### Error Response
+***Code:*** 404 Not Found (If the user is not in the database.)  
+***Content:***
+```
+{
+    "message": "User does not exist."
+}
+```
+#### Sample call:
+```
+curl -X POST http://localhost:1323/api/v1/follow/JasonHo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1MzQ1NTgsInVzZXJuYW1lIjoiSmFzb25IbyJ9.0hr1JjZCKaBuL1-pn7ddzkUUbxCIKHddhsx56IUYXeA'
+```
+
+---
+### **Unfollow**
+Remove a specific username from the current user's following set, and remove current user from that user's follower list.
+#### URL
+```/unfollow/:username```
+#### Method
+```POST```
+#### URL Params
+```username = [alphanumeric]```
+#### Success Response
+***Code:*** 200 OK
+***Content:***
+user's following list
+ ```
+ [
+    "JasonHe",
+    "TomRiddle",
+    "test115415",
+    "JasonHo"
+]
+ ```
+ #### Error Response
+***Code:*** 404 Not Found (If the user is not in the database.)  
+***Content:***
+```
+{
+    "message": "User does not exist."
+}
+```
+#### Sample call:
+```
+curl -X POST http://localhost:1323/api/v1/unfollow/JasonHo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1MzQ1NTgsInVzZXJuYW1lIjoiSmFzb25IbyJ9.0hr1JjZCKaBuL1-pn7ddzkUUbxCIKHddhsx56IUYXeA'
+```
+
+---
+### **Login**
+Login to an account associated with the email address and the password.
+#### URL
+```/login```
+#### Method
+```POST```
+#### Data Params
+> Return 200 OK on success, along with the user data, which now contains a token.
+> Return 401 Unauthorized if an account associated with the email address and password is not found.  
+#### Sample call:
+```
+curl -X POST http://localhost:1323/api/v1/login -H 'Content-Type: application/json' -d '{"email":"hojason117@gmail.com","password":"test1"}'
+```
+
+---
+### **ShowFollower**
+Return the follower list for a specific user, along with some followers info.
+### URL
+```/showFollower/:username```
+### Method
+```GET```
+> Return 200 OK on success.  
+> Return 404 Not Found if the user is not in the database.  
+#### Sample call:
+```
+curl -X GET http://localhost:1323/api/v1/showFollower/TomRiddle -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
+```
+
+---
+### **ShowFollowing**
+Return the following list for a specific user, along with some followings info.
+### URL
+```/showFollowing/:username```
+### Method
+```GET```  
+> Return 200 OK on success.  
+> Return 404 Not Found if the user is not in the database.  
+#### Sample call:
+```
+curl -X GET http://localhost:1323/api/v1/showFollowing/TomRiddle -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
+```
+
+---
+### **Signup**
+Create an user instance.
+### URL
+```/signup```
+### Method
+```POST```  
+> Return 201 Created on success, along with the user data.  
+> Return 400 Bad Request if one of username, firstname, email, password is empty, or username, email already used.  
+#### Sample call:
+```
+curl -X POST http://localhost:1323/api/v1/signup -H 'Content-Type: application/json' -d '{"username":"eve","firstname":"Evelyn","password":"pass","email":"eve@gmail.com"}'
+```
+
+---
+### **UpdateUserInfo**
+Update a user's info, only firstname, lastname, bio, and tag are allowed to be modified.
+### URL
+```/updateUserInfo```
+### Method
+```POST```
+> Return 200 OK on success, along with the user data.  
+> Return 400 Bad Request if firstname is empty.  
+> Return 404 Not Found if the user is not in the database.  
+#### Sample call:
+```
+curl -X POST http://localhost:1323/api/v1/updateUserInfo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00' -d '{"firstname":"Jason","lastname":"Ho","bio":"","tag":""}'
+```
+#### Notes
+\# Request body must contain all four fields, even if they are empty or not modified. 
+
+---
+### **UpdateProfilePicture**
+Update a user's profile picture, or remove profile picture by sending an empty string.
+#### URL
+```/updateProfilePic```  
+#### Method
+```POST```
+> Return 201 Created on success, along with the user data.  
+> Return 400 Bad Request if the image is larger than 10 MB.  
+> Return 404 Not Found if the user is not in the database.  
+#### Sample call:
+```
+curl -X POST http://localhost:1323/api/v1/updateProfilePic -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00' -d '{"picture":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY"}'
+```
+#### Notes
+\# Image is to be encoded into base 64 string, and cannot be larger than 10 MB.
+
+---
+### **GetConnection**
+Upgrade a client connection to websocket.
+#### URL
+```/ws/:username```
+#### Method
+```GET```  
+> Return 201 Created on success, along with the user data.  
+> Return 400 Bad Request if failed to make connection.  
+> Return 404 Not Found if the user is not in the database.  
+#### Sample call:
+```
+curl -i -N -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Host: localhost:1323" -H "Origin: http://localhost:1323" -H "Sec-WebSocket-Key: SGVsbG8sIHdvcmxkIQ==" -H "Sec-WebSocket-Version: 13" http://localhost:1323/api/v1/ws/JasonHo
+```
 
 
 ```go
@@ -99,101 +273,6 @@ func (h *Handler) NewTweet(c echo.Context) (err error)
 > curl -X POST http://127.0.0.1:1323/api/v1/newTweet -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU' -d '{"message":"Test comment"}'
 
 ```go
-func (h *Handler) Follow(c echo.Context) (err error)
-```
-> Follow : Add a specific username to the current user's following set, and add current user to that user's follower list.  
-> URL: "/api/v1/follow/:username"  
-> Method: POST  
-> Return 200 OK on success, along with the user's following list.  
-> Return 404 Not Found if the user is not in the database.  
-> Sample call:  
-> curl -X POST http://localhost:1323/api/v1/follow/JasonHo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
-
-```go
-func (h *Handler) Unfollow(c echo.Context) (err error)
-```
-> Follow : Remove a specific username from the current user's following set, and remove current user from that user's follower list.  
-> URL: "/api/v1/unfollow/:username"  
-> Method: POST  
-> Return 200 OK on success, along with the user's following list.  
-> Return 404 Not Found if the user is not in the database.  
-> Sample call:  
-> curl -X POST http://localhost:1323/api/v1/unfollow/JasonHo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
-
-```go
-func (h *Handler) Login(c echo.Context) (err error)
-```
-> Login : Login to an account associated with the email address and the password.  
-> URL: "/api/v1/login"  
-> Method: POST  
-> Return 200 OK on success, along with the user data, which now contains a token.  
-> Return 401 Unauthorized if an account associated with the email address and password is not found.  
-> Sample call:  
-> curl -X POST http://localhost:1323/api/v1/login -H 'Content-Type: application/json' -d '{"email":"hojason117@gmail.com","password":"test1"}'
-
-```go
-func (h *Handler) ShowFollower(c echo.Context) (err error)
-```
-> ShowFollower : Return the follower list for a specific user, along with some followers info.  
-> URL: "/api/v1/showFollower/:username"  
-> Method: GET  
-> Return 200 OK on success.  
-> Return 404 Not Found if the user is not in the database.  
-> Sample call:  
-> curl -X GET http://localhost:1323/api/v1/showFollower/TomRiddle -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
-
-```go
-func (h *Handler) ShowFollowing(c echo.Context) (err error)
-```
-> ShowFollowing : Return the following list for a specific user, along with some followings info.  
-> URL: "/api/v1/showFollowing/:username"  
-> Method: GET  
-> Return 200 OK on success.  
-> Return 404 Not Found if the user is not in the database.  
-> Sample call:  
-> curl -X GET http://localhost:1323/api/v1/showFollowing/TomRiddle -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00'
-
-```go
-func (h *Handler) Signup(c echo.Context) (err error)
-```
-> Signup : Create an user instance.   
-> URL: "/api/v1/signup"  
-> Method: POST  
-> Return 201 Created on success, along with the user data.  
-> Return 400 Bad Request if one of username, firstname, email, password is empty, or username, email already used.  
-> Sample call:  
-> curl -X POST http://localhost:1323/api/v1/signup -H 'Content-Type: application/json' -d '{"username":"eve","firstname":"Evelyn","password":"pass","email":"eve@gmail.com"}'
-
-```go
-func (h *Handler) UpdateUserInfo(c echo.Context) (err error)
-```
-> UpdateUserInfo : Update a user's info, only firstname, lastname, bio, and tag are allowed to be modified.  
-> \# Request body must contain all four fields, even if they are empty or not modified.  
-> URL: "/api/v1/updateUserInfo"  
-> Method: POST  
-> Return 200 OK on success, along with the user data.  
-> Return 400 Bad Request if firstname is empty.  
-> Return 404 Not Found if the user is not in the database.  
-> Sample call:  
-> curl -X POST http://localhost:1323/api/v1/updateUserInfo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00' -d '{"firstname":"Jason","lastname":"Ho","bio":"","tag":""}'
-
-```go
-func (h *Handler) UpdateProfilePicture(c echo.Context) (err error)
-```
-> UpdateProfilePicture : Update a user's profile picture, or remove profile picture by sending an empty string.  
-> \# Image is to be encoded into base 64 string, and cannot be larger than 10 MB.  
-> URL: "/api/v1/updateProfilePic"  
-> Method: POST  
-> Return 201 Created on success, along with the user data.  
-> Return 400 Bad Request if the image is larger than 10 MB.  
-> Return 404 Not Found if the user is not in the database.  
-> Sample call:  
-> curl -X POST http://localhost:1323/api/v1/updateProfilePic -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00' -d '{"picture":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY"}'
-
-# **package comment**
-    import "comment"
-
-```go
 func (h *Handler) NewComment(c echo.Context) (err error)
 ```
 > NewComment : Add one comment for a specific tweet.
@@ -215,20 +294,6 @@ func (h *Handler) FetchComment (c echo.Context) (err error)
 > Return 404 Not Found if the tweetID is not in the database.
 > Sample call:  
 > curl -X GET http://127.0.0.1:1323/api/v1/fetchcomment/59fdd076311bc30ffb5592b1 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU'
-
-### Functions
-
-```go
-func (h *Handler) GetConnection(c echo.Context) (err error)
-```
-> GetConnection : Upgrade a client connection to websocket.   
-> URL: "/api/v1/ws/:username"  
-> Method: GET  
-> Return 201 Created on success, along with the user data.  
-> Return 400 Bad Request if failed to make connection.  
-> Return 404 Not Found if the user is not in the database.  
-> Sample call:  
-> curl -i -N -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Host: localhost:1323" -H "Origin: http://localhost:1323" -H "Sec-WebSocket-Key: SGVsbG8sIHdvcmxkIQ==" -H "Sec-WebSocket-Version: 13" http://localhost:1323/api/v1/ws/JasonHo
 
 # **Notifications**
 
