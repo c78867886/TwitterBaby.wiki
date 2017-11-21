@@ -320,12 +320,54 @@ Update a user's info, only firstname, lastname, bio, and tag are allowed to be m
 ```/api/v1/updateUserInfo```
 ### Method
 ```POST```
-> Return 200 OK on success, along with the user data.  
-> Return 400 Bad Request if firstname is empty.  
-> Return 404 Not Found if the user is not in the database.  
+#### Data Params
+```
+{
+    "firstname":"Evelyn",
+    "lastname":"Clarkson",
+    "bio":"Hi, this is Evelyn!",
+    "tag":"Angel"
+}
+```
+###### Fields
+| Parameter     | Description           | Type           | Required  |
+| ------------- |:---------------------:|:--------------:|:---------:|
+| firstname     | user's firstname      | alphanumeric   | Yes       |
+| lastname      | user's lastname       | alphanumeric   | Yes       |
+| bio           | user's biography      | alphanumeric   | Yes       |
+| tag           | user's personal tag   | alphanumeric   | Yes       |
+#### Success Response
+***Code:*** 200 OK  
+***Content:*** user data  
+```
+{
+    "username": "eve",
+    "firstname": "Evelyn",
+    "lastname":"Clarkson",
+    "email":"eve@gmail.com",
+    "bio":"Hi, this is Evelyn!",
+    "tag":"Angel",
+    "picture":"GVk/1ysJQC/DxcdC2QMQ6J/tylP77IEUsm3WnppWFoQsVuuNp/VqQRAMm8jT"
+}
+```
+#### Error Response
+***Code:*** 400 Bad Request (If one or more fields are empty.)  
+***Content:***  
+```
+{
+    "message": "All fields must not be empty."
+}
+```
+***Code:*** 404 Not Found (If the user is not in the database.)  
+***Content:***  
+```
+{
+    "message": "User does not exist."
+}
+```
 #### Sample call:
 ```
-curl -X POST http://localhost:1323/api/v1/updateUserInfo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00' -d '{"firstname":"Jason","lastname":"Ho","bio":"","tag":""}'
+curl -X POST http://localhost:1323/api/v1/updateUserInfo -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1MzQ1NTgsInVzZXJuYW1lIjoiSmFzb25IbyJ9.0hr1JjZCKaBuL1-pn7ddzkUUbxCIKHddhsx56IUYXeA' -d '{"firstname":"Jason","lastname":"Ho","bio":"","tag":""}'
 ```
 #### Notes
 \# Request body must contain all four fields, even if they are empty or not modified. 
@@ -337,32 +379,95 @@ Update a user's profile picture, or remove profile picture by sending an empty s
 ```/api/v1/updateProfilePic```  
 #### Method
 ```POST```
-> Return 201 Created on success, along with the user data.  
-> Return 400 Bad Request if the image is larger than 10 MB.  
-> Return 404 Not Found if the user is not in the database.  
+#### Data Params
+```
+{
+    "picture":"iVBORw0KGgoAAAANSUhEUgAAACAAIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY"
+}
+```
+###### Fields
+| Parameter     | Description           | Type           | Required  |
+| ------------- |:---------------------:|:--------------:|:---------:|
+| picture       | user's picture        | base 64 string | Yes       |
+#### Success Response
+***Code:*** 201 Created  
+***Content:*** user data  
+```
+{
+    "username": "eve",
+    "firstname": "Evelyn",
+    "lastname":"Clarkson",
+    "email":"eve@gmail.com",
+    "bio":"Hi, this is Evelyn!",
+    "tag":"Angel",
+    "picture":"GVk/1ysJQC/DxcdC2QMQ6J/tylP77IEUsm3WnppWFoQsVuuNp/VqQRAMm8jT"
+}
+```
+#### Error Response
+***Code:*** 400 Bad Request (If the image is larger than 10 MB.)  
+***Content:***  
+```
+{
+    "message": "Image must be smaller than 10 MB."
+}
+```
+***Code:*** 404 Not Found (If the user is not in the database.)  
+***Content:***  
+```
+{
+    "message": "User does not exist."
+}
+```
 #### Sample call:
 ```
-curl -X POST http://localhost:1323/api/v1/updateProfilePic -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk2NDQ0MTYsInVzZXJuYW1lIjoiSmFzb25IbyJ9.6CuSl0_Y-e_M_70WXEGz5sl95QwUVIjeqQLImzds_00' -d '{"picture":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY"}'
+curl -X POST http://localhost:1323/api/v1/updateProfilePic -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1MzQ1NTgsInVzZXJuYW1lIjoiSmFzb25IbyJ9.0hr1JjZCKaBuL1-pn7ddzkUUbxCIKHddhsx56IUYXeA' -d '{"picture":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY"}'
 ```
 #### Notes
 \# Image is to be encoded into base 64 string, and cannot be larger than 10 MB.
 
 ---
-### **GetConnection**
+### **GetWSConnection**
 Upgrade a client connection to websocket.
 #### URL
 ```/api/v1/ws/:username```
 #### Method
-```GET```  
-> Return 201 Created on success, along with the user data.  
-> Return 400 Bad Request if failed to make connection.  
-> Return 404 Not Found if the user is not in the database.  
+```GET```
+#### URL Params
+```username = [alphanumeric]```
+***Code:*** 201 Created on success  
+***Content:*** user data  
+```
+{
+    "username": "eve",
+    "firstname": "Evelyn",
+    "lastname":"Clarkson",
+    "email":"eve@gmail.com",
+    "bio":"Hi, this is Evelyn!",
+    "tag":"Angel",
+    "picture":"GVk/1ysJQC/DxcdC2QMQ6J/tylP77IEUsm3WnppWFoQsVuuNp/VqQRAMm8jT"
+}
+```
+#### Error Response
+***Code:*** 400 Bad Request (If failed to make connection.)  
+***Content:***  
+```
+{
+    "message": "Failed to make web socket connection."
+}
+```
+***Code:*** 404 Not Found (If the user is not in the database.)  
+***Content:***  
+```
+{
+    "message": "User does not exist."
+}
+```
 #### Sample call:
 ```
 curl -i -N -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Host: localhost:1323" -H "Origin: http://localhost:1323" -H "Sec-WebSocket-Key: SGVsbG8sIHdvcmxkIQ==" -H "Sec-WebSocket-Version: 13" http://localhost:1323/api/v1/ws/JasonHo
 ```
 
-
+---
 ```go
 func (h *Handler) DeleteTweet(c echo.Context) (err error)
 ```
