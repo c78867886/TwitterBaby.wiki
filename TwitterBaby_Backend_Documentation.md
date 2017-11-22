@@ -488,18 +488,45 @@ curl -i -N -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Host: localhost:
 ```
 
 ---
-```go
-func (h *Handler) DeleteTweet(c echo.Context) (err error)
-```
-> DeleteTweet : Delete a specific tweet.  
-> URL: "/api/v1/deleteTweet/:tweet"  
-> Method: DELETE  
-> Return 204 No Content on success.  
-> Return 400 Bad Request if∂ tweet ID is malformed.  
-> Return 404 Not Found if the tweet is not in the database.  
-> Sample call:  
-> curl -X DELETE http://127.0.0.1:1323/api/v1/deleteTweet/59d24577311bc337bfec6d01 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcyMTE5MzIsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.30Q7qaaWDYysgU-AG5Ql9Q3iRD2ytKD89Z0B_3j46KQ'
 
+### **DeleteTweet**
+Delete a specific tweet.
+#### URL
+```/api/v1/deleteTweet/:tweet```
+#### Method
+```DELETE```
+#### URL Params
+```tweet = [alphanumeric]```
+#### Success Response
+***Code:*** 200 OK  
+***Content:***
+```
+{
+}
+```
+#### Error Response
+***Code:*** 400 Bad Request if tweet ID is malformed.
+
+***Content:***  
+```
+{
+    "message": "Malformed tweet ID."
+}
+```
+#### Error Response
+***Code:*** 404 Not Found if the tweet is not in the database.
+***Content:***  
+```
+{
+    "message": "Tweet does not exist."
+}
+```
+#### Sample call: 
+```
+curl -X DELETE http://127.0.0.1:1323/api/v1/deleteTweet/59fb210c311bc3079616e46e -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk4ODkzMDksInVzZXJuYW1lIjoiSmFzb25IbyJ9.46md5Q1-fg79egQPZ0kEqqbC3WK9jRGsnwan67y3x7s'
+```
+
+---
 
 ```go
 func (h *Handler) FetchTweets(c echo.Context) (err error)
