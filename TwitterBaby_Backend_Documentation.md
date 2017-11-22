@@ -786,7 +786,7 @@ curl -X GET http://127.0.0.1:1323/api/v1/fetchcomment/59fdd076311bc30ffb5592b1 -
 
 ---
 
-### **UpdateProfilePicture**
+### **ReTweet**
 Retweet a tweet.
 #### URL
 ```/api/v1/reTweet```  
@@ -836,10 +836,8 @@ Retweet a tweet.
 ```
 #### Sample call:
 ```
-curl -X POST http://127.0.0.1:1323/api/v1/reTweet -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1NzI3MDcsInVzZXJuYW1lIjoiSmFzb25IbyJ9.Ic1GsRvF3gxmUtbRhlSaFFF8JQVtnLLNYw0PYZeeFJY' -d '{"Idretweet":"59feca729d1fa25e894ad8d0", "message":"Test retweet", "picture":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY"}'
+curl -X POST http://127.0.0.1:1323/api/v1/reTweet -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1NzI3MDcsInVzZXJuYW1lIjoiSmFzb25IbyJ9.Ic1GsRvF3gxmUtbRhlSaFFF8JQVtnLLNYw0PYZeeFJY' -d '{"Idretweet":"59feca729d1fa25e894ad8d0", "message":"Test retweet"}'
 ```
-#### Notes
-\# Image is to be encoded into base 64 string, and cannot be larger than 10 MB.
 
 ---
 
