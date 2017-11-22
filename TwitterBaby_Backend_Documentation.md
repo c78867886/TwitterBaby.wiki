@@ -730,16 +730,61 @@ curl -X POST http://127.0.0.1:1323/api/v1/newcomment/59fdd076311bc30ffb5592b1 
 ```
 ---
 
-```go
-func (h *Handler) FetchComment (c echo.Context) (err error)
+### **FetchComment**
+Handle requests asking for a list of comment depend on a specific tweet.
+#### URL
+```/api/v1/fetchcomment/:tweet```  
+#### Method
+```GET```
+#### URL Params
+```tweet = [alphanumeric]```
+
+#### Success Response
+***Code:*** 200 OK on success.
+
+***Content:*** tweet data  
 ```
-> FetchComment : Handle requests asking for a list of comment depend on a specific tweet.
-> URL: "/api/v1/fetchcomment/:tweet"
-> Method: GET  
-> Return 200 OK on success.  
-> Return 404 Not Found if the tweetID is not in the database.
-> Sample call:  
-> curl -X GET http://127.0.0.1:1323/api/v1/fetchcomment/59fdd076311bc30ffb5592b1 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU'
+{
+    “totalcomment”: “2”,
+    "CommentList":[
+	{
+    		"_id": {
+        			"$oid": "59ffc54c9d1fa261b27901a3"
+    		},
+    		"fromtweetid": "59fdd076311bc30ffb5592b1",
+	    	"fromusername": "JasonHo",
+	    	"message": "Comment2",
+	    	"timestamp": {
+	        		"$date": "2017-11-06T02:13:32.915Z"
+	   	 }
+	},
+	{
+    		"_id": {
+        			"$oid": "59ffc54c9d1fa261b27901a3"
+    		},
+    		"fromtweetid": "59fdd076311bc30ffb5592b1",
+	    	"fromusername": "JasonHo",
+	    	"message": "Comment2",
+	    	"timestamp": {
+	        		"$date": "2017-11-06T02:13:32.915Z"
+	   	 }
+	},
+     ]
+}
+```
+***Code:*** 404 Not Found (if the tweetID is not in the database.)  
+***Content:***  
+```
+{
+    "message": "Invalid tweet ID"
+}
+```
+#### Sample call:
+```
+curl -X GET http://127.0.0.1:1323/api/v1/fetchcomment/59fdd076311bc30ffb5592b1 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU'
+```
+
+---
 
 # **Notifications**
 
