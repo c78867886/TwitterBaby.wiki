@@ -545,6 +545,7 @@ Handle requests asking for a list of tweets posted by a specific user.
 ```
 #### Success Response
 ***Code:*** 200 OK on success.
+
 ***Content:*** tweet data  
 ```
 {
