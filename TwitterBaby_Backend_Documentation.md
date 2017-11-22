@@ -786,6 +786,63 @@ curl -X GET http://127.0.0.1:1323/api/v1/fetchcomment/59fdd076311bc30ffb5592b1 -
 
 ---
 
+### **UpdateProfilePicture**
+Retweet a tweet.
+#### URL
+```/api/v1/reTweet```  
+#### Method
+```POST```
+#### Data Params
+```
+{
+    "message":"Test retweet",
+   "Idretweet":"59feca729d1fa25e894ad8d0"
+}
+```
+
+#### Success Response
+***Code:*** Created on success, along with the retweet data.
+***Content:*** user data  
+```
+{
+    “owner”: “MarsLee”,
+    “message”: “test”,
+    "ownerretweet”:”JasonHo”,
+    "messageretweet”:”Retweet message”,
+    "picture":"GVk/1ysJQC/DxcdC2QMQ6J/tylP77IEUsm3WnppWFoQsVuuNp/VqQRAMm8jT"
+}
+```
+#### Error Response
+***Code:*** 400 Bad Request (If the image is larger than 10 MB.)  
+***Content:***  
+```
+{
+    "message": "Image must be smaller than 10 MB."
+}
+```
+***Code:*** 400 Bad Request (if the content of the retweet is empty.)  
+***Content:***  
+```
+{
+    "message": "Message cannot be empty."
+}
+```
+***Code:*** 404 Not Found (if the tweet is not in the database.)  
+***Content:***  
+```
+{
+    "message": "Invalid tweet ID"
+}
+```
+#### Sample call:
+```
+curl -X POST http://127.0.0.1:1323/api/v1/reTweet -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTE1NzI3MDcsInVzZXJuYW1lIjoiSmFzb25IbyJ9.Ic1GsRvF3gxmUtbRhlSaFFF8JQVtnLLNYw0PYZeeFJY' -d '{"Idretweet":"59feca729d1fa25e894ad8d0", "message":"Test retweet", "picture":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY"}'
+```
+#### Notes
+\# Image is to be encoded into base 64 string, and cannot be larger than 10 MB.
+
+---
+
 # **Notifications**
 
 ### **On Connect**
