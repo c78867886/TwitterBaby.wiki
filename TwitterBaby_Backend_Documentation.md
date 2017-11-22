@@ -539,12 +539,6 @@ Handle requests asking for a list of tweets posted by a specific user.
 
 ```perpage = [number]```
 
-#### Data Params
-```
-{
-    "picture":"iVBORw0KGgoAAAANSUhEUgAAACAAIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY”
-}
-```
 #### Success Response
 ***Code:*** 200 OK on success.
 
@@ -586,16 +580,58 @@ curl -X GET 'http://127.0.0.1:1323/api/v1/tweetlist/JasonHo?page=1&perpage=6' -H
 
 ---
 
-```go
-func (h *Handler) FetchTweetTimeLine(c echo.Context) (err error)
+### **FetchTweetTimeLine**
+Handle requests asking for a list of tweets timeline from the following list of specific user.
+#### URL
+```/api/v1/tweettimeline/:username```  
+#### Method
+```GET```
+#### URL Params
+```username = [alphanumeric]```
+
+```page = [number]```
+
+```perpage = [number]```
+
+#### Success Response
+***Code:*** 200 OK on success.
+
+***Content:*** tweetTimeline data  
 ```
-> FetchTweets : FetchTweets : Handle requests asking for a list of tweets timeline from the following list of specific user.  
-> URL: "/api/v1/tweettimeline/:username"  
-> Method: GET  
-> Return 200 OK on success.  
-> Return 404 Not Found if the user is not in the database.  
-> Sample call:  
-> curl -X GET 'http://127.0.0.1:1323/api/v1/tweettimeline/JasonHo?page=1&perpage=8' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDc2NTg3NzcsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.cxeHwH70xknAkfxX6G5YQtWbFvoB4bxVDRZRO0aJBIU'
+{
+    “Page”: “1”,
+    "totalpage": “2”,
+    "totaltweets”:”2”,
+    "tweetlist":[
+	{
+		"id":"59ff683957a437fc2475164f",
+		"owner":"JasonHo",
+		"message":"I love 	Florida!",
+		"numcomment":0,
+		"timestamp":"2017-11-05T14:36:25.852-05:00"
+	},
+	{
+		"id":"59ff683957a437fc2475164f",
+		"owner":"JasonHo",
+		"message":"I love 	Florida!",
+		"numcomment":0,
+		"timestamp":"2017-11-05T14:36:25.852-05:00"
+	}
+     ]
+}
+```
+***Code:*** 404 Not Found (If the user is not in the database.)  
+***Content:***  
+```
+{
+    "message": "User [username] does not exist."
+}
+```
+#### Sample call:
+```
+curl -X GET 'http://127.0.0.1:1323/api/v1/tweettimeline/JasonHo?page=1&perpage=24' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDk4ODkzMDksInVzZXJuYW1lIjoiSmFzb25IbyJ9.46md5Q1-fg79egQPZ0kEqqbC3WK9jRGsnwan67y3x7s'
+```
+---
 
 ```go
 func (h *Handler) NewTweet(c echo.Context) (err error)
