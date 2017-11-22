@@ -685,17 +685,50 @@ curl -X POST http://127.0.0.1:1323/api/v1/newTweet -H 'Content-Type: application
 
 ---
 
-```go
-func (h *Handler) NewComment(c echo.Context) (err error)
+### **NewComment**
+Add one comment for a specific tweet.
+#### URL
+```/api/v1/newcomment/:tweet```  
+#### Method
+```POST```
+#### URL Params
+```tweet = [alphanumeric]```
+#### Data Params
 ```
-> NewComment : Add one comment for a specific tweet.
-> URL: "/api/v1/newcomment/:tweet"
-> Method: POST
-> Return 200 Created on success, along with the comment data.
-> Return 404 Not Found if the tweetID is not in the database.
-> Return 400 Bad Request if the content of the comment is empty.  
-> Sample call:  
-> curl -X POST http://127.0.0.1:1323/api/v1/newcomment/59fdd076311bc30ffb5592b1 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU' -d '{"message":"Are your kidding me?"}'
+{
+    "message”:”test message“
+}
+```
+#### Success Response
+***Code:*** 200 Created comment 
+***Content:*** comment data  
+```
+{
+    "FromTweetID": "59fdd076311bc30ffb5592b1 ",
+    "FromUsername": “MarsLee”,
+    "Message”:”Test test test“
+}
+```
+#### Error Response
+***Code:*** 400 Bad Request (Bad Request if the content of the comment is empty.)  
+***Content:***  
+```
+{
+    "message": "Message cannot be empty."
+}
+```
+***Code:*** 404 Not Found (Not Found if the tweetID is not in the database.)  
+***Content:***  
+```
+{
+    "message": "Invalid tweet ID"
+}
+```
+#### Sample call:
+```
+curl -X POST http://127.0.0.1:1323/api/v1/newcomment/59fdd076311bc30ffb5592b1 -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU' -d '{"message":"Are your kidding me?"}'
+```
+---
 
 ```go
 func (h *Handler) FetchComment (c echo.Context) (err error)
