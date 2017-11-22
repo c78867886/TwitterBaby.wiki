@@ -633,7 +633,7 @@ curl -X GET 'http://127.0.0.1:1323/api/v1/tweettimeline/JasonHo?page=1&perpage=2
 ```
 ---
 
-### ** NewTweet**
+### ** NewTweet **
 Add one tweet for a specific user.
 #### URL
 ```/api/v1/newTweet```  
