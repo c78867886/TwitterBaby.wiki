@@ -633,17 +633,57 @@ curl -X GET 'http://127.0.0.1:1323/api/v1/tweettimeline/JasonHo?page=1&perpage=2
 ```
 ---
 
-```go
-func (h *Handler) NewTweet(c echo.Context) (err error)
+### ** NewTweet**
+Add one tweet for a specific user.
+#### URL
+```/api/v1/newTweet```  
+#### Method
+```POST```
+#### Data Params
 ```
-> NewTweet : Add one tweet for a specific user.  
-> URL: "/api/v1/newTweet"  
-> Method: POST  
-> Return 201 Created on success, along with the tweet data.    
-> Return 400 Bad Request if the content of the tweet is empty.  
-> Return 400 Bad Request if the image is larger than 10 MB.
-> Sample call:  
-> curl -X POST http://127.0.0.1:1323/api/v1/newTweet -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU' -d '{"message":"Test comment"}'
+{
+    "message":"Test comment"
+    "picture":"iVBORw0KGgoAAAANSUhEUgAAACAAIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY"
+}
+```
+###### Fields
+| Parameter     | Description           | Type           | Required  |
+| ------------- |:---------------------:|:--------------:|:---------:|
+| picture       | user's picture        | base 64 string | Yes       |
+#### Success Response
+***Code:*** 201 Created  
+***Content:*** tweet data  
+```
+{
+    “owner”: “MarsLee”,
+    “Message”: “Hi wow”,
+    "picture":"GVk/1ysJQC/DxcdC2QMQ6J/tylP77IEUsm3WnppWFoQsVuuNp/VqQRAMm8jT"
+}
+```
+#### Error Response
+***Code:*** 400 Bad Request (If the image is larger than 10 MB.)  
+***Content:***  
+```
+{
+    "message": "Image must be smaller than 10 MB."
+}
+```
+***Code:*** 400 Bad Request (If the image is larger than 10 MB.)  
+***Content:***  
+```
+{
+    "message": "Message cannot be empty."
+}
+```
+
+#### Sample call:
+```
+curl -X POST http://127.0.0.1:1323/api/v1/newTweet -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU' -d '{"message":"Test comment", "picture":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY"}'
+```
+#### Notes
+\# Image is to be encoded into base 64 string, and cannot be larger than 10 MB.
+
+---
 
 ```go
 func (h *Handler) NewComment(c echo.Context) (err error)
