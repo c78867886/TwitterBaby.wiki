@@ -506,7 +506,6 @@ Delete a specific tweet.
 ```
 #### Error Response
 ***Code:*** 400 Bad Request if tweet ID is malformed.
-
 ***Content:***  
 ```
 {
@@ -527,17 +526,62 @@ curl -X DELETE http://127.0.0.1:1323/api/v1/deleteTweet/59fb210c311bc3079616e46e
 ```
 
 ---
+### **FetchTweets**
+Handle requests asking for a list of tweets posted by a specific user. 
+#### URL
+```/api/v1/tweetlist/:username```  
+#### Method
+```GET```
+#### URL Params
+```username = [alphanumeric]```
+```page = [number]```
+```perpage = [number]```
 
-```go
-func (h *Handler) FetchTweets(c echo.Context) (err error)
+#### Data Params
 ```
-> FetchTweets : FetchTweets : Handle requests asking for a list of tweets posted by a specific user.  
-> URL: "/api/v1/tweetlist/:username"  
-> Method: GET  
-> Return 200 OK on success.  
-> Return 404 Not Found if the user is not in the database.  
-> Sample call:  
-> curl -X GET 'http://127.0.0.1:1323/api/v1/tweetlist/JasonHo?page=2&perpage=5' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MDcyMTE5MzIsImlkIjoiNTlkMjQ1NzczMTFiYzMzN2JmZWM2Y2Y5IiwidXNlcm5hbWUiOiJKYXNvbkhvIn0.30Q7qaaWDYysgU-AG5Ql9Q3iRD2ytKD89Z0B_3j46KQ'
+{
+    "picture":"iVBORw0KGgoAAAANSUhEUgAAACAAIrGAAAAjVBMVEXp6en///+8vLwPZ66L1fPY”
+}
+```
+#### Success Response
+***Code:*** 200 OK on success.
+***Content:*** tweet data  
+```
+{
+    “Page”: “1”,
+    "totalpage": “2”,
+    "totaltweets”:”2”,
+    "tweetlist":[
+	{
+		"id":"59ff683957a437fc2475164f",
+		"owner":"JasonHo",
+		"message":"I love 	Florida!",
+		"numcomment":0,
+		"timestamp":"2017-11-05T14:36:25.852-05:00"
+	},
+	{
+		"id":"59ff683957a437fc2475164f",
+		"owner":"JasonHo",
+		"message":"I love 	Florida!",
+		"numcomment":0,
+		"timestamp":"2017-11-05T14:36:25.852-05:00"
+	}
+     ]
+}
+```
+***Code:*** 404 Not Found (If the user is not in the database.)  
+***Content:***  
+```
+{
+    "message": "User [username] does not exist."
+}
+```
+#### Sample call:
+```
+curl -X GET 'http://127.0.0.1:1323/api/v1/tweetlist/JasonHo?page=1&perpage=6' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1MTAwNjMzOTksInVzZXJuYW1lIjoiSmFzb25IbyJ9.WyNqjjuWBGd4oeiM68l2mRqRMXO-asdb7by7b7imKdU'
+```
+
+---
 
 ```go
 func (h *Handler) FetchTweetTimeLine(c echo.Context) (err error)
