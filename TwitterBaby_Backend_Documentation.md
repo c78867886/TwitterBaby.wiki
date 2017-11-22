@@ -534,7 +534,9 @@ Handle requests asking for a list of tweets posted by a specific user.
 ```GET```
 #### URL Params
 ```username = [alphanumeric]```
+
 ```page = [number]```
+
 ```perpage = [number]```
 
 #### Data Params
