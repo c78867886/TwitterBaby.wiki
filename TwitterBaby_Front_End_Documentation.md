@@ -1,23 +1,23 @@
 # **Front End Documentation**
 
 ## Index
-* [Authorization](#)
+* [Authorization](#authorization)
     * [Sign Up](#sign-up)
     * [Log In](#log-in)
-* [Profile](#)
+* [Profile](#profile)
     * [User Profile](#user-profile)
-* [Friend](#)
+* [Friend](#friend)
     * [Search Friend](#search-friend)
     * [Follow](#follow)
     * [Unfollow](#unfollow)
-* [Tweet](#)
+* [Tweet](#tweet)
     * [Post Tweet](#post-tweet)
     * [Comment](#comment)
     * [Retweet](#retweet)
     * [Delete Tweet](#delete-tweet)
-* [Notification](#)
-    * [New Tweet](#)
-    * [New Follower](#)
+* [Notification](#notification)
+    * [New Tweet](#new-tweet)
+    * [New Follower](#new-follower)
 
 ***
 ## Authorization
@@ -68,15 +68,6 @@ If you have followed the person you search for, there will be a unfollow button.
 
 There is a post area for posting a new tweet in the home page. Users can post a new tweet easily.
 
-### _Delete Tweet_
-
-Users can delete the tweet they posted by clicking the delete button which is on the top-right corner of the tweet row.
-
-### _Retweet_
-**Input Field:** Retweet Content
-
-User can retweet a tweet by clicking the retweet button which is on the bottom-left corner of the tweet row. After clicking, there will be a dialog and user can enter the content and click submit button to submit it.
-
 ### _Comment_
 This function allows users to show and post comments for tweets.
 - One [show comments] icon button at the bottom of the tweet card can be triggered to open a dialog. 
@@ -84,8 +75,20 @@ This function allows users to show and post comments for tweets.
 - The text area in the middle is used for adding a comment.
 - If a comment is added, the new comment will show in comment list immediately.
 
+### _Delete Tweet_
+
+Users can delete the tweet they posted by clicking the delete button which is on the top-right corner of the tweet row.
+
+### _Retweet_
+**Input Field:** Retweet Content
+User can retweet a tweet by clicking the retweet button which is on the bottom-left corner of the tweet row. After clicking, there will be a dialog and user can enter the content and click submit button to submit it.
+
 ***
 ## Notification
+### _New Tweet_
+There is a refresh button on the right side of nav-bar. When someone whom the user followed posts new tweets, the refresh button will show a red point to notify the user.
 
+### _New Follower_
+There is a notification button on the right side of nav-bar. When someone follows the user, the refresh button will show a red number to notify the user.
 
 ***
