@@ -21,7 +21,7 @@
 
 ***
 ## Authorization
-### Sign Up
+### _Sign Up_
 **Input Field:** username, email, first name, last name, password
 
 * **User name rule**: required, [\\w\\-\\s\\/+. It cannot contain charactors like ‘@’, ‘*’ etc.
