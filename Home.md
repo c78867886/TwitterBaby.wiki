@@ -17,4 +17,9 @@ Welcome to the TwitterBaby wiki!
 * 10-Comment tweets
 * 11-Notification
 
+### Phase4 Functions:
+* 12-Retweet
+* 12-Upload image
+
+
 
