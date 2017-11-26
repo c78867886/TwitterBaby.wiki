@@ -1,15 +1,22 @@
 # **Front End Documentation**
 
-* [Comment](#comment)
-* [User Profile](#user-profile)
-* [Sign Up](#sign-up)
-* [Log In](#log-in)
-* [Search Friend](#search-friend)
-* [Follow](#follow)
-* [Unfollow](#unfollow)
-* [Post Tweet](#post-tweet)
-* [Delete Tweet](#delete-tweet)
-* [Retweet](#retweet)
+* [Authorization](#)
+    * [Sign Up](#sign-up)
+    * [Log In](#log-in)
+* [Profile](#)
+    * [User Profile](#user-profile)
+* [Friend](#)
+    * [Search Friend](#search-friend)
+    * [Follow](#follow)
+    * [Unfollow](#unfollow)
+* [Tweet](#)
+    * [Post Tweet](#post-tweet)
+    * [Comment](#comment)
+    * [Retweet](#retweet)
+    * [Delete Tweet](#delete-tweet)
+* [Notification](#)
+    * [New Tweet](#)
+    * [New Follower](#)
 ### Comment
 This function allows users to show and post comments for tweets.
 - One [show comments] icon button at the bottom of the tweet card can be triggered to open a dialog. 
