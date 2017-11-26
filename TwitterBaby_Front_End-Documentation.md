@@ -1,3 +1,5 @@
+# **Front End Documentation**
+
 ### Function: Show/Edit Comment  for tweets <dilog, show in real time>
 This function allows users to show and post comments for tweets.
 - One [show comments] icon button at the bottom of the tweet card can be triggered to open a dialog. 
@@ -29,13 +31,43 @@ If sign up is successful, the input data will be stored in the Mongo DB in the b
 
 
 ***
-### Function Log in Function
+### Function: Log in
 **Input Field:** email, password
+
 If log in failure, a red error message will be displayed on the screen.
 If log in successfully, the user will be navigated to the user's homepage.
 
 ***
 ### Function: Search Friend
 **Input Field:** friend's username
-If friend searched is in the database, the page will show the user's home page.
-If friend searched is not in the database, the page will be a 404 not found page.
+
+If friend's username searched is in the database, the page will show the user's home page.
+If friend's username searched is not in the database, the page will be a 404 not found page.
+
+***
+### Function: Follow
+
+When search completed, there will be a user information dashboard on the left of the browser window. And there will be a follow button if you have not followed this person. You can click this button to follow this person.
+
+***
+### Function: Unfollow
+
+If you have followed the person you search for, there will be a unfollow button. And you can click this button to unfollow the person.
+
+***
+### Function: Post Tweet
+**Input Field:** Tweet Content
+
+There is a post area for posting a new tweet in the home page. Users can post a new tweet easily.
+
+***
+### Function: Delete Tweet
+
+Users can delete the tweet they posted by clicking the delete button which is on the top-right corner of the tweet row.
+
+***
+### Function: Retweet
+**Input Field:** Retweet Content
+
+User can retweet a tweet by clicking the retweet button which is on the bottom-left corner of the tweet row. After clicking, there will be a dialog and user can enter the content and click submit button to submit it.
+
