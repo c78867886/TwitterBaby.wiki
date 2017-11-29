@@ -1,5 +1,9 @@
 Welcome to the TwitterBaby wiki!
-
+## Author
+* Jason Chia-Hsien Ho
+* Chih-Yin Lee
+* Jason He (Xing He)
+* Diane Lin(Xiemenger)
 ### Phase1 Functions:
 * 1-Tweetlist
 
