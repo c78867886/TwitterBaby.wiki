@@ -19,7 +19,7 @@ Welcome to the TwitterBaby wiki!
 
 ### Phase4 Functions:
 * 12-Retweet
-* 12-Upload image
+* 13-Upload image
 
 
 
